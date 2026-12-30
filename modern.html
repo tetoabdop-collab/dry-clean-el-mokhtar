@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داري كلين المختار — نظافة عصرية لبيتك وكنبك وسجادك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071318; --surface: #0d1f26; --card: #112933; --ink: #f4f9fa;
+      --muted: #9eb7c0; --teal: #14b8a6; --gold: #f59e0b; --gold-soft: rgba(245, 158, 11, 0.14);
+      --wa: #22c55e; --yt: #ef4444; --fb: #3b82f6; --line: rgba(255, 255, 255, 0.11);
+      --glow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.18), transparent 36%), radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.14), transparent 34%), var(--bg);
+      color: var(--ink); line-height: 1.75; overflow-x: hidden;
+    }
+    .nav-wrap { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px); background: rgba(7, 19, 24, 0.82); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1160px; margin: auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(135deg, var(--teal), var(--gold)); display: grid; place-items: center; color: #051014; font-weight: 900; font-size: 1.05rem; }
+    .brand strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    .brand span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; }
+    .nav-links a:hover { border-color: var(--line); background: rgba(255,255,255,0.05); }
+    .hero { max-width: 1160px; margin: 22px auto 0; padding: 0 18px; }
+    .hero-panel { position: relative; border-radius: 28px; padding: clamp(26px, 5vw, 52px); background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(13, 31, 38, 0.94) 52%, rgba(245, 158, 11, 0.14)), var(--surface); border: 1px solid var(--line); box-shadow: var(--glow); display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 900; line-height: 1.18; margin-bottom: 14px; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, #5eead4, #fcd34d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: #cfe0e6; font-size: 1.03rem; max-width: 58ch; margin-bottom: 22px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 11px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; font-weight: 800; font-size: 0.94rem; padding: 12px 18px; border-radius: 14px; transition: transform 0.16s ease, filter 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #22c55e); color: #05160c; }
+    .btn-yt { background: linear-gradient(135deg, #b91c1c, var(--yt)); }
+    .btn-fb { background: linear-gradient(135deg, #1d4ed8, var(--fb)); }
+    .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid var(--line); }
+    .visual-stack { display: grid; gap: 14px; }
+    .glass-stat { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
+    .glass-stat .k { font-size: 0.78rem; color: var(--muted); }
+    .glass-stat .v { font-size: 1.06rem; font-weight: 800; color: #fff; margin-top: 2px; }
+    main { max-width: 1160px; margin: auto; padding: 44px 18px 104px; }
+    section { margin-bottom: 52px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .head h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); font-weight: 900; }
+    .head p { color: var(--muted); font-size: 0.94rem; }
+    .path-grid, .services-grid, .areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .path-card, .srv-card, .area-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; overflow: hidden; }
+    .path-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+    .step { width: 38px; height: 38px; border-radius: 12px; background: rgba(20, 184, 166, 0.16); border: 1px solid rgba(94, 234, 212, 0.35); color: #5eead4; display: grid; place-items: center; font-weight: 900; margin-bottom: 12px; }
+    .srv-tag { display: inline-block; font-size: 0.76rem; font-weight: 800; color: #fde68a; background: var(--gold-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .path-card h3, .srv-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .path-card p, .srv-card p { color: var(--muted); font-size: 0.92rem; }
+    .pkg-banner { margin-top: 18px; border-radius: 24px; padding: 24px; background: linear-gradient(120deg, rgba(15, 118, 110, 0.35), rgba(245, 158, 11, 0.16)); border: 1px solid rgba(94, 234, 212, 0.28); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .pkg-banner h3 { color: #fef3c7; font-size: 1.08rem; margin-bottom: 4px; }
+    .pkg-banner p { color: #e2eef2; font-size: 0.93rem; }
+    .faq-box { display: grid; gap: 10px; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+    summary { list-style: none; cursor: pointer; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "＋"; color: #5eead4; font-size: 1.25rem; }
+    details[open] summary::after { content: "－"; color: #fcd34d; }
+    details p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
+    .area-card h3 { color: #5eead4; font-size: 1.04rem; margin-bottom: 8px; }
+    .area-card ul { list-style: none; color: #cfe0e6; font-size: 0.92rem; }
+    .area-card li { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .area-card li:last-child { border-bottom: none; }
+    footer { border-top: 1px solid var(--line); background: #050d11; color: var(--muted); text-align: center; padding: 28px 18px; font-size: 0.9rem; }
+    .wa-float { position: fixed; bottom: 18px; left: 18px; z-index: 70; text-decoration: none; font-weight: 900; color: #05160c; background: linear-gradient(135deg, #16a34a, #4ade80); padding: 13px 20px; border-radius: 999px; box-shadow: 0 16px 34px rgba(34, 197, 94, 0.35); }
+    @media (max-width: 880px) { .hero-panel { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <div class="brand-mark">م</div>
+        <div><strong>داري كلين المختار</strong><span>35 سكة الحبانية • الدرب الأحمر</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#path">خط المسار</a><a href="#services">الخدمات</a><a href="#packages">الباقات</a><a href="#ask">اسأل عم مختار</a><a href="#areas">المناطق</a>
+      </div>
+    </nav>
+  </div>
+  <header class="hero" id="top">
+    <div class="hero-panel">
+      <div>
+        <div class="pill">النظافة على أصولها • يوميًا 12 ظهرًا – 12 منتصف الليل</div>
+        <h1>نظافة <em>عصرية وموثوقة</em> لبيتك وكنبك وسجادك</h1>
+        <p>غسيل وكي وتنظيف جاف ومفروشات وسجاد وتنظيف بعد التشطيب في قلب القاهرة، بتسعير واضح بالصور وتواصل مباشر مع عم مختار.</p>
+        <div class="cta-group">
+          <a class="btn btn-wa" href="https://wa.me/201118072353?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D8%A7%D8%B1%D9%8A%20%D9%83%D9%84%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" rel="noopener">احجز عبر واتساب</a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@abdop123" target="_blank" rel="noopener">يوتيوب @abdop123</a>
+          <a class="btn btn-fb" href="https://wa.me/201118072353" target="_blank" rel="noopener">فيسبوك (واتساب)</a>
+          <a class="btn btn-ghost" href="#ask">اسأل عم مختار</a>
+        </div>
+      </div>
+      <div class="visual-stack">
+        <div class="glass-stat"><div class="k">العنوان الرئيسي</div><div class="v">35 سكة الحبانية، أحمد ماهر، الدرب الأحمر</div></div>
+        <div class="glass-stat"><div class="k">واتساب وهاتف مباشر</div><div class="v">01118072353</div></div>
+        <div class="glass-stat"><div class="k">الدفع بعد المعاينة</div><div class="v">كاش أو اتصالات كاش على 01118072353</div></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="path">
+      <div class="head"><div><h2>خط المسار</h2><p>رحلة الخدمة من البداية للنهاية في 4 خطوات واضحة.</p></div></div>
+      <div class="path-grid">
+        <article class="path-card"><div class="step">01</div><h3>إرسال الصور والتفاصيل</h3><p>أرسل 2–3 صور واضحة للمكان أو القطع مع صورة قريبة لأي بقعة عبر واتساب على 01118072353.</p></article>
+        <article class="path-card"><div class="step">02</div><h3>التسعير وتحديد الموعد</h3><p>استلم التسعير الأنسب والموعد المقترح المناسب لوقتك.</p></article>
+        <article class="path-card"><div class="step">03</div><h3>التأكيد والتحرك</h3><p>أكّد الزيارة في 35 سكة الحبانية، أحمد ماهر، الدرب الأحمر، القاهرة والمناطق القريبة.</p></article>
+        <article class="path-card"><div class="step">04</div><h3>التنفيذ والمعاينة</h3><p>استلم الخدمة بعد المعاينة، ثم الدفع كاش أو عبر اتصالات كاش على 01118072353.</p></article>
+      </div>
+    </section>
+    <section id="services">
+      <div class="head"><div><h2>الخدمات</h2><p>عناية متخصصة تحافظ على الأقمشة والأسطح.</p></div></div>
+      <div class="services-grid">
+        <article class="srv-card"><span class="srv-tag">شامل</span><h3>تنظيف المنازل والشقق</h3><p>تنظيف شامل للغرف والأرضيات والأسطح.</p></article>
+        <article class="srv-card"><span class="srv-tag">عميق</span><h3>تنظيف الكنب والمفروشات</h3><p>إزالة البقع والأتربة بعمق مع الحفاظ على القماش.</p></article>
+        <article class="srv-card"><span class="srv-tag">سريع</span><h3>غسيل السجاد والموكيت</h3><p>تنظيف فعال وتجفيف مناسب.</p></article>
+        <article class="srv-card"><span class="srv-tag">تسليم مفتاح</span><h3>تنظيف بعد التشطيب</h3><p>إزالة بقايا الدهانات والأتربة وتسليم المكان جاهزًا للسكن.</p></article>
+      </div>
+      <div class="pkg-banner" id="packages">
+        <div><h3>باقة الكنب والسجاد</h3><p>تنظيف كنب + غسيل سجاد أو موكيت في نفس الزيارة بسعر أوفر. أرسل صور القطع أو المقاسات عبر واتساب على 01118072353.</p></div>
+        <div><h3>عميل سابق / ترشيح</h3><p>أولوية في المواعيد للعملاء السابقين والترشيحات عبر واتساب على 01118072353.</p></div>
+      </div>
+    </section>
+    <section id="ask">
+      <div class="head"><div><h2>اسأل عم مختار</h2><p>الأسئلة الشائعة ورابط سؤال مباشر على واتساب.</p></div></div>
+      <div class="faq-box">
+        <details open><summary>كيف يتم تحديد السعر؟</summary><p>حسب حجم المكان أو عدد القطع ونوع الخدمة.</p></details>
+        <details><summary>هل أحتاج لإرسال صور قبل الموعد؟</summary><p>يُفضّل ذلك لتقديم تسعير أدق.</p></details>
+        <details><summary>ماذا لو كان هناك ملاحظة بعد التنفيذ؟</summary><p>تواصل معنا مباشرة على 01118072353 لترتيب زيارة مراجعة.</p></details>
+        <details><summary>كيف يتم الدفع؟</summary><p>متاح الدفع كاش بعد إتمام الخدمة ومعاينة المكان، أو عبر اتصالات كاش على الرقم 01118072353.</p></details>
+        <details><summary>ما هي مواعيد العمل؟</summary><p>نعمل يوميًا من الساعة 12 ظهرًا حتى 12 منتصف الليل.</p></details>
+      </div>
+      <div class="cta-group" style="margin-top: 16px;">
+        <a class="btn btn-wa" href="https://wa.me/201118072353?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B9%D9%85%20%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81." target="_blank" rel="noopener">اسأل عم مختار مباشرة على واتساب</a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@abdop123" target="_blank" rel="noopener">قناة يوتيوب @abdop123</a>
+      </div>
+    </section>
+    <section id="areas">
+      <div class="head"><div><h2>مناطق الخدمة وطرق الدفع</h2><p>نغطي الدرب الأحمر ووسط البلد والمناطق المجاورة.</p></div></div>
+      <div class="areas-grid">
+        <div class="area-card"><h3>الدرب الأحمر ومحيطه</h3><ul><li>الحبانية، أحمد ماهر</li><li>باب الخلق، تحت الربع، باب زويلة</li></ul></div>
+        <div class="area-card"><h3>وسط البلد والمناطق المجاورة</h3><ul><li>عابدين، التحرير، باب اللوق، رمسيس</li><li>السيدة زينب، الحلمية الجديدة، القلعة، الخليفة، الأزهر والحسين، الجمالية</li></ul></div>
+        <div class="area-card"><h3>طرق الدفع</h3><ul><li>الدفع كاش بعد المعاينة</li><li>اتصالات كاش على 01118072353</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>داري كلين المختار</strong> — 35 سكة الحبانية، أحمد ماهر، الدرب الأحمر، القاهرة • 01118072353</p>
+    <p>يوتيوب: @abdop123 • فيسبوك مربوط بواتساب</p>
+  </footer>
+  <a class="wa-float" href="https://wa.me/201118072353?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B9%D9%85%20%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" rel="noopener">واتساب 01118072353</a>
+</body>
+</html>
