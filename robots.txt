@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tetoabdop-collab.github.io/dry-clean-el-mokhtar/sitemap.xml
