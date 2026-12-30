@@ -1,109 +1,93 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>داري كلين المختار | خدمات تنظيف احترافية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--primary:#0f766e;--primary-dark:#115e59;--accent:#22c55e;--bg:#f8fafc;--text:#0f172a;--muted:#475569;--white:#fff}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-    body{background:var(--bg);color:var(--text);line-height:1.7}
-    header{background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-    .nav{max-width:1100px;margin:auto;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
-    .logo{font-size:1.35rem;font-weight:800;color:var(--primary)}
-    .nav a{text-decoration:none;color:var(--text);font-weight:600;margin-right:1rem;font-size:.95rem}
-    .hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:var(--white);text-align:center;padding:4.5rem 1.25rem}
-    .hero h1{font-size:2.2rem;margin-bottom:1rem;font-weight:800}
-    .hero p{max-width:650px;margin:0 auto 2rem;font-size:1.1rem;opacity:.95}
-    .btn{display:inline-block;padding:.85rem 1.8rem;border-radius:10px;text-decoration:none;font-weight:700;border:none;font-size:1rem;cursor:pointer}
-    .btn-primary{background:var(--white);color:var(--primary-dark)}
-    .btn-whatsapp{background:var(--accent);color:var(--white);margin-right:.6rem}
-    .container{max-width:1100px;margin:auto;padding:3.5rem 1.25rem}
-    .section-title{text-align:center;font-size:1.8rem;color:var(--primary-dark);margin-bottom:2.2rem;font-weight:800}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
-    .card{background:var(--white);padding:1.8rem;border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,.06);text-align:center}
-    .card h3{color:var(--primary);margin-bottom:.6rem;font-size:1.2rem}
-    .card p{color:var(--muted);font-size:.95rem}
-    .features{background:#ecfdf5}
-    .booking-box{background:var(--white);max-width:650px;margin:auto;padding:2rem;border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.08)}
-    .form-group{margin-bottom:1.1rem}
-    label{display:block;margin-bottom:.35rem;font-weight:700;font-size:.95rem}
-    input,select,textarea{width:100%;padding:.75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}
-    footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:1.5rem 1rem;font-size:.9rem}
-    footer a{color:#4ade80;text-decoration:none;font-weight:700}
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav">
-      <div class="logo">داري كلين المختار</div>
-      <nav>
-        <a href="#services">الخدمات</a>
-        <a href="#features">مميزاتنا</a>
-        <a href="#booking">احجز الآن</a>
-      </nav>
-    </div>
-  </header>
-  <section class="hero">
-    <h1>نظافة تليق بمكانك.. مع داري كلين المختار</h1>
-    <p>نقدم لك أفضل خدمات التنظيف والتعقيم للمنازل، الشركات، السجاد والمفروشات بأحدث المعدات وبفريق مدرب وموثوق.</p>
-    <a href="#booking" class="btn btn-primary">احجز خدمتك الآن</a>
-    <a id="heroWhatsapp" href="#" class="btn btn-whatsapp" target="_blank">تواصل واتساب</a>
-  </section>
-  <section id="services" class="container">
-    <h2 class="section-title">خدماتنا</h2>
-    <div class="grid">
-      <div class="card"><h3>تنظيف المنازل والفلل</h3><p>تنظيف شامل للغرف، المطابخ، الحمامات، والنوافذ بأجود مواد التنظيف الآمنة.</p></div>
-      <div class="card"><h3>تنظيف السجاد والكنب</h3><p>غسيل بالبخار لإزالة البقع الصعبة والروائح مع الحفاظ على ألوان الأقمشة.</p></div>
-      <div class="card"><h3>تنظيف الشركات والمكاتب</h3><p>برامج تنظيف دورية مرنة تناسب مواعيد عملك لبيئة عمل نظيفة ومريحة.</p></div>
-      <div class="card"><h3>تنظيف ما بعد التشطيب</h3><p>إزالة بقايا الدهانات والأتربة وتلميع الأرضيات والزجاج لتسليم المكان جاهزاً للسكن.</p></div>
-    </div>
-  </section>
-  <section id="features" class="features">
-    <div class="container">
-      <h2 class="section-title">ليه تختار داري كلين المختار؟</h2>
-      <div class="grid">
-        <div class="card"><h3>فريق محترف وموثوق</h3><p>عمالة مدربة على أعلى مستوى من الدقة والأمانة.</p></div>
-        <div class="card"><h3>مواد آمنة 100%</h3><p>نستخدم منظفات ومعقمات صديقة للبيئة وآمنة على الأطفال.</p></div>
-        <div class="card"><h3>التزام بالمواعيد</h3><p>نصل إليك في الموعد المحدد وننجز العمل بسرعة وجودة عالية.</p></div>
-      </div>
-    </div>
-  </section>
-  <section id="booking" class="container">
-    <h2 class="section-title">احجز خدمتك عبر واتساب</h2>
-    <div class="booking-box">
-      <form id="bookingForm">
-        <div class="form-group"><label for="name">الاسم بالكامل</label><input type="text" id="name" required /></div>
-        <div class="form-group"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" required /></div>
-        <div class="form-group">
-          <label for="service">نوع الخدمة</label>
-          <select id="service" required>
-            <option value="تنظيف منازل وفلل">تنظيف منازل وفلل</option>
-            <option value="تنظيف سجاد وكنب بالبخار">تنظيف سجاد وكنب بالبخار</option>
-            <option value="تنظيف شركات ومكاتب">تنظيف شركات ومكاتب</option>
-            <option value="تنظيف ما بعد التشطيب">تنظيف ما بعد التشطيب</option>
-          </select>
-        </div>
-        <div class="form-group"><label for="date">التاريخ المفضل</label><input type="date" id="date" required /></div>
-        <div class="form-group"><label for="details">تفاصيل إضافية</label><textarea id="details" rows="3"></textarea></div>
-        <button type="submit" class="btn btn-whatsapp" style="width:100%;margin:0;">إرسال الطلب عبر واتساب</button>
-      </form>
-    </div>
-  </section>
-  <footer>
-    <p>للتواصل المباشر: <a href="https://wa.me/201118072353" target="_blank">01118072353</a></p>
-    <p>© <span id="year"></span> داري كلين المختار - جميع الحقوق محفوظة</p>
-  </footer>
-  <script>
-    const WHATSAPP_NUMBER = "201118072353";
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("heroWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("مرحباً داري كلين المختار")}`;
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const msg = `طلب حجز - داري كلين المختار\nالاسم: ${name.value}\nالهاتف: ${phone.value}\nالخدمة: ${service.value}\nالتاريخ: ${date.value}\nالتفاصيل: ${details.value || "لا يوجد"}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+document.addEventListener("DOMContentLoaded", () => {
+  // 1) تحديث السنة تلقائيًا في الفوتر
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // 2) إعدادات التواصل الموحدة (بدّل الرقم الدولي الفعلي هنا مرة واحدة)
+  const phoneInternational = "20XXXXXXXXXX";
+  const defaultMessage = encodeURIComponent(
+    "أهلاً عم مختار، عندي استفسار بخصوص خدمات داري كلين المختار."
+  );
+
+  // ربط أزرار الاتصال المباشر
+  document.querySelectorAll("[data-call-link]").forEach((el) => {
+    if (phoneInternational !== "20XXXXXXXXXX") {
+      el.setAttribute("href", `tel:+${phoneInternational}`);
+    }
+  });
+
+  // ربط أزرار واتساب السريعة
+  document.querySelectorAll("[data-wa-link]").forEach((el) => {
+    if (phoneInternational !== "20XXXXXXXXXX") {
+      el.setAttribute(
+        "href",
+        `https://wa.me/${phoneInternational}?text=${defaultMessage}`
+      );
+    }
+  });
+
+  // 3) ربط روابط قناة يوتيوب الرسمية (@abdop123)
+  const youtubeChannelUrl = "https://www.youtube.com/@abdop123";
+  const youtubeShortsUrl = "https://www.youtube.com/@abdop123/shorts";
+
+  document.querySelectorAll("[data-yt-channel]").forEach((el) => {
+    el.setAttribute("href", youtubeChannelUrl);
+  });
+
+  document.querySelectorAll("[data-yt-shorts]").forEach((el) => {
+    el.setAttribute("href", youtubeShortsUrl);
+  });
+
+  // 4) نسخ العنوان بضغطة واحدة (مع بديل متوافق مع الموبايل)
+  const copyBtn = document.getElementById("copy-address-btn");
+  const copyStatus = document.getElementById("copy-address-status");
+  const addressText = "35 سكة الحبانبة، الدرب الأحمر، محافظة القاهرة";
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(addressText);
+        } else {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = addressText;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "absolute";
+          tempInput.style.left = "-9999px";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        if (copyStatus) copyStatus.textContent = "تم نسخ العنوان بنجاح.";
+      } catch {
+        if (copyStatus) copyStatus.textContent = addressText;
+      }
     });
-  </script>
-</body>
-</html>
+  }
+
+  // 5) نموذج الحجز السريع (الاسم + المنطقة + الخدمة -> واتساب)
+  const bookingForm = document.getElementById("dary-booking-form");
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("client-name")?.value.trim() || "";
+      const area = document.getElementById("client-area")?.value.trim() || "";
+      const service = document.getElementById("client-service")?.value || "";
+
+      const text = encodeURIComponent(
+        `أهلاً عم مختار، أرغب في حجز خدمة مع داري كلين المختار:\n- الاسم: ${name}\n- المنطقة: ${area}\n- الخدمة: ${service}`
+      );
+
+      const targetNumber =
+        phoneInternational !== "20XXXXXXXXXX" ? phoneInternational : "";
+      const url = targetNumber
+        ? `https://wa.me/${targetNumber}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+});
