@@ -5,96 +5,301 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d58">
-  <meta name="description" content="المختار كلين لخدمات غسيل وكي وتنظيف الملابس والسجاد والرفا واستلام وتسليم الطلبات.">
+  <meta name="description" content="المختار كلين — النظافة على أصولها. غسيل، كي وتنسيق، ريحة منعشة، ثقة وأمان، وتوصيل سريع.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <title>المختار كلين | النظافة على أصولها</title>
-  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DryCleaningOrLaundry",
+    "name": "المختار كلين",
+    "telephone": "+201118072353",
+    "areaServed": "الحبانية",
+    "url": "https://tetoabdop-collab.github.io/dry-clean-el-mokhtar/"
+  }
+  </script>
   <style>
-    /* تصغير أيقونة الواتساب وباقي الأيقونات في النسخة الفاتحة */
-    a[href*="wa.me"],
-    a[href*="whatsapp.com"],
-    a[href^="tel:"],
-    .icon-btn,
-    .social-icon {
-      font-size: 13px !important;
-      padding: 6px 10px !important;
-      gap: 6px !important;
-      line-height: 1.2 !important;
+    :root {
+      --navy: #082d58;
+      --navy-2: #0f4c8a;
+      --sky: #e8f2fc;
+      --yellow: #ffd21f;
+      --yellow-dark: #e0b000;
+      --bg: #f3f7fc;
+      --card: #ffffff;
+      --text: #0f2537;
+      --muted: #52657a;
+      --border: #dce6f2;
+      --radius: 16px;
+      --shadow: 0 10px 26px rgba(8, 45, 88, 0.1);
     }
 
-    a[href*="wa.me"] img,
-    a[href*="wa.me"] svg,
-    a[href^="tel:"] img,
-    a[href^="tel:"] svg,
-    .card-icon img,
-    .card-icon svg,
-    [class*="icon"] img,
-    [class*="icon"] svg {
-      width: 18px !important;
-      height: 18px !important;
-      max-width: 18px !important;
-      max-height: 18px !important;
-      object-fit: contain;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
     }
 
-    /* صور الخدمات الحية */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    .wrap {
+      width: min(1120px, 100% - 28px);
+      margin-inline: auto;
     }
 
-    .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 6px 18px rgba(8, 45, 88, 0.08);
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .service-photo {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      margin-bottom: 10px;
+    .top {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 0;
     }
-
-    .card h3 {
-      margin: 4px 0 6px;
+    .top .wrap,
+    .nav,
+    .foot {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand strong { font-size: 18px; color: var(--navy); }
+    .brand small { font-size: 12px; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 17px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
 
-    .card-icon {
-      font-size: 16px;
-      line-height: 1;
+    .hero { padding: 22px 0 10px; }
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #1d6fc2 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: center;
     }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+    }
+    .hero p { margin: 0 0 14px; color: #e6f0fa; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* الحفاظ على بانر المختار كلين بدون تصغير */
-    .hero-poster img {
+    .poster-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .poster-box img {
       width: 100%;
       height: auto;
-      border-radius: 14px;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
       display: block;
     }
 
-    /* فيديو يوتيوب متجاوب */
+    section { padding: 22px 0; }
+    .head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .head span {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-2);
+    }
+    .head h2 { margin: 2px 0 0; font-size: 22px; color: var(--navy); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(8, 45, 88, 0.06);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .pillar-ico {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 14px;
+      background: var(--sky);
+      border: 2px solid var(--yellow);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .pillar h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+    .pillar p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(8, 45, 88, 0.06);
+    }
+    .stepper {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      padding-right: 26px;
+    }
+    .stepper::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      right: 9px;
+      width: 3px;
+      background: linear-gradient(var(--yellow), var(--navy-2));
+      border-radius: 4px;
+    }
+    .stop {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: 15px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 3px solid var(--navy);
+    }
+    .stop strong { color: var(--navy); display: block; font-size: 14px; }
+    .stop small { color: var(--muted); font-size: 12px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sky);
+      color: var(--navy);
+      border: 1px solid #c7dcf3;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip button {
+      border: 0;
+      background: transparent;
+      color: #b42318;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .video-box {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 14px;
-      background: #082d58;
-      box-shadow: 0 6px 18px rgba(8, 45, 88, 0.08);
+      border-radius: 12px;
+      background: var(--navy);
     }
-
+    .video-grid.shorts-mode .video-box {
+      padding-bottom: 145%;
+    }
     .video-box iframe {
       position: absolute;
       inset: 0;
@@ -102,136 +307,484 @@
       height: 100%;
       border: 0;
     }
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .video-meta h3 { margin: 0; font-size: 15px; color: var(--navy); }
+    .yt-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--yellow);
+      padding: 5px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .dash-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b6e4f;
+      min-height: 18px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 0;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-card, .route-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="top">
     <div class="wrap">
-      <span>نخدمك بأعلى جودة</span>
-      <a href="tel:01118072353">01118072353</a>
+      <span>المختار كلين — النظافة على أصولها</span>
+      <a id="topPhoneLink" href="tel:01118072353">📞 01118072353</a>
     </div>
   </div>
 
   <header>
     <div class="wrap nav">
       <a class="brand" href="#home">
-        <span>المختار كلين</span>
-        <small>النظافة على أصولها</small>
+        <strong id="brandName">المختار كلين</strong>
+        <small id="brandSlogan">هدومك تستاهل الأفضل</small>
       </a>
-      <nav id="links">
-        <a href="#services">الخدمات</a>
-        <a href="#video">الفيديوهات</a>
-        <a href="#order">اطلب الآن</a>
-        <a class="call" href="tel:01118072353">اتصل بنا</a>
-        <a class="wa" href="https://wa.me/201118072353" target="_blank" rel="noopener">واتساب</a>
+      <nav class="nav-links" aria-label="التنقل">
+        <a class="btn btn-outline" href="#pillars">الخدمات</a>
+        <a class="btn btn-outline" href="#route">خط المسار</a>
+        <a class="btn btn-outline" href="#videos">الفيديوهات</a>
+        <a class="btn btn-yellow" href="#dashboard">لوحة التحكم</a>
+        <a class="btn btn-navy" id="waHeader" href="https://wa.me/201118072353" target="_blank" rel="noopener noreferrer">واتساب</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero wrap" id="home">
-      <div class="hero-poster">
-        <img src="assets/om_mokhtar_reference.png" alt="إعلان المختار كلين - النظافة على أصولها">
-      </div>
-    </section>
-
-    <section class="services wrap" id="services">
-      <div class="heading">
-        <span>خدماتنا</span>
-        <h2>ملابس، سجاد، ورفا بصور حية</h2>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <img class="service-photo" src="assets/clothes-care.jpg" alt="غسيل وكي الملابس">
-          <h3><span class="card-icon">👕</span> الملابس</h3>
-          <p>غسيل وكي وتنظيف جاف بعناية تحافظ على الأقمشة.</p>
-        </article>
-
-        <article class="card">
-          <img class="service-photo" src="assets/carpets-clean.jpg" alt="تنظيف السجاد والمفروشات">
-          <h3><span class="card-icon">🧺</span> السجاد</h3>
-          <p>تنظيف عميق وإزالة بقع للسجاد والمفروشات الكبيرة.</p>
-        </article>
-
-        <article class="card">
-          <img class="service-photo" src="assets/darning-repair.jpg" alt="رفا وإصلاح الملابس">
-          <h3><span class="card-icon">🪡</span> الرفا</h3>
-          <p>إصلاح القطوع والفتوق وتعديل الأطراف بدقة.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap" id="video">
-      <div class="heading">
-        <span>جولة سريعة</span>
-        <h2>فيديوهات المختار كلين</h2>
-      </div>
-      <div class="cards">
-        <div class="video-box">
-          <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID_1"
-            title="فيديو المختار كلين 1"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+      <div class="hero-card">
+        <div>
+          <span class="badge">🛵 وفر وقتك واستمتع بوقتك</span>
+          <h1 id="heroTitle">المختار كلين — النظافة على أصولها</h1>
+          <p id="heroDesc">غسيل عميق، كي احترافي، عطور تدوم، واستلام وتسليم سريع مع متابعة خط المسار والأماكن المجاورة.</p>
+          <div class="hero-actions">
+            <a class="btn btn-yellow" id="waHero" href="https://wa.me/201118072353" target="_blank" rel="noopener noreferrer">اطلب الآن واتساب</a>
+            <a class="btn btn-outline" id="callHero" href="tel:01118072353">اتصال مباشر</a>
+            <button class="btn btn-outline" type="button" id="openMapsRouteBtn">فتح المسار في خرائط جوجل</button>
+          </div>
         </div>
-
-        <div class="video-box">
-          <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID_2"
-            title="فيديو المختار كلين 2"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <div class="video-box">
-          <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID_3"
-            title="فيديو المختار كلين 3"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <div class="video-box">
-          <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID_4"
-            title="فيديو المختار كلين 4"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <div class="video-box">
-          <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID_5"
-            title="فيديو المختار كلين 5"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+        <div class="poster-box">
+          <img src="assets/om_mokhtar_reference.png" alt="بانر المختار كلين" onerror="this.parentElement.style.display='none'">
         </div>
       </div>
     </section>
 
-    <section class="order-section wrap" id="order">
-      <h2>اطلب استلام وتسليم</h2>
-      <a class="wa" href="https://wa.me/201118072353" target="_blank" rel="noopener">تواصل واتساب</a>
+    <section class="wrap" id="pillars">
+      <div class="head">
+        <div>
+          <span>لماذا المختار كلين؟</span>
+          <h2>أيقونات الجودة والخدمة</h2>
+        </div>
+      </div>
+      <div class="pillars" id="pillarsList"></div>
+    </section>
+
+    <section class="wrap" id="route">
+      <div class="head">
+        <div>
+          <span>التوصيل والتغطية</span>
+          <h2>خط المسار والأماكن المجاورة</h2>
+        </div>
+      </div>
+      <div class="route-grid">
+        <div class="panel">
+          <h3 style="margin:0 0 10px;color:var(--navy)">مراحل خط المسار</h3>
+          <div class="stepper" id="routeStepper"></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 6px;color:var(--navy)">الأماكن المجاورة المشمولة</h3>
+          <small style="color:var(--muted)">يمكنك إضافة أو حذف أي منطقة من لوحة التحكم بالأسفل.</small>
+          <div class="chips" id="nearbyChips"></div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-navy" href="#dashboard">إدارة المسار والأماكن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="videos">
+      <div class="head">
+        <div>
+          <span>مكتبة Shorts</span>
+          <h2>فيديوهات المختار كلين</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="tab-btn active" type="button" id="modeShortsBtn">عرض عمودي (Shorts)</button>
+          <button class="tab-btn" type="button" id="modeWideBtn">عرض أفقي (16:9)</button>
+        </div>
+      </div>
+      <div class="video-grid shorts-mode" id="videoGrid"></div>
+    </section>
+
+    <section class="wrap" id="dashboard">
+      <div class="head">
+        <div>
+          <span>إدارة سريعة</span>
+          <h2>لوحة التحكم الكاملة</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-outline" type="button" id="exportBtn">تصدير JSON</button>
+          <button class="btn btn-outline" type="button" id="resetBtn">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="dash-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="info">البيانات والهوية</button>
+          <button class="tab-btn" type="button" data-tab="routeTab">خط المسار والأماكن</button>
+          <button class="tab-btn" type="button" data-tab="videosTab">إدارة الفيديوهات</button>
+          <button class="tab-btn" type="button" data-tab="ordersTab">سجل الطلبات</button>
+        </div>
+
+        <div id="tab-info" class="tab-panel">
+          <div class="form-row">
+            <input id="inpName" placeholder="اسم النشاط" value="المختار كلين">
+            <input id="inpSlogan" placeholder="الشعار" value="هدومك تستاهل الأفضل">
+            <input id="inpPhone" placeholder="رقم الهاتف" value="01118072353">
+            <input id="inpArea" placeholder="المنطقة الرئيسية" value="الحبانية">
+          </div>
+          <button class="btn btn-navy" type="button" id="saveInfoBtn">حفظ البيانات</button>
+        </div>
+
+        <div id="tab-routeTab" class="tab-panel" hidden>
+          <div class="form-row">
+            <input id="inpOrigin" placeholder="نقطة البداية (الفرع)">
+            <input id="inpDest" placeholder="نقطة النهاية / التغطية">
+            <input id="inpPlace" placeholder="إضافة مكان مجاور جديد">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-navy" type="button" id="saveRouteBtn">تحديث خط المسار</button>
+            <button class="btn btn-yellow" type="button" id="addPlaceBtn">إضافة مكان مجاور</button>
+          </div>
+        </div>
+
+        <div id="tab-videosTab" class="tab-panel" hidden>
+          <div class="form-row">
+            <select id="selVideoIdx"></select>
+            <input id="inpVidTitle" placeholder="عنوان الفيديو">
+            <input id="inpVidId" placeholder="معرّف يوتيوب (ID) أو رابط Shorts">
+          </div>
+          <button class="btn btn-navy" type="button" id="saveVideoBtn">تحديث الفيديو</button>
+        </div>
+
+        <div id="tab-ordersTab" class="tab-panel" hidden>
+          <div class="form-row">
+            <input id="inpClient" placeholder="اسم العميل">
+            <input id="inpService" placeholder="الخدمة (غسيل / كي / سجاد / رفا)">
+            <input id="inpClientPlace" placeholder="المكان المجاور">
+          </div>
+          <button class="btn btn-yellow" type="button" id="addOrderBtn">تسجيل طلب وإرساله واتساب</button>
+          <div id="ordersList" style="margin-top:12px;display:grid;gap:8px"></div>
+        </div>
+
+        <div class="status-msg" id="dashStatus"></div>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <div><b>المختار كلين</b> — النظافة على أصولها</div>
-      <a href="tel:01118072353">01118072353</a>
-      <a class="wa" href="https://wa.me/201118072353" target="_blank" rel="noopener">واتساب</a>
+      <div id="footText"><b>المختار كلين</b> — نظافة تليق بيك</div>
+      <a id="footPhone" href="tel:01118072353">01118072353</a>
     </div>
   </footer>
+
+  <script>
+    const STORAGE_KEY = "mokhtar_clean_state_v1";
+
+    const DEFAULT_STATE = {
+      name: "المختار كلين",
+      slogan: "هدومك تستاهل الأفضل",
+      phone: "01118072353",
+      area: "الحبانية",
+      origin: "فرع المختار كلين — الحبانية",
+      destination: "نطاق الاستلام والتسليم السريع",
+      nearby: ["الحبانية", "المناطق المجاورة للفرع"],
+      pillars: [
+        { icon: "🫧", title: "غسيل", desc: "نظافة عميقة ورعاية فائقة" },
+        { icon: "👔", title: "كي وتنسيق", desc: "كي احترافي وترتيب أنيق" },
+        { icon: "🌸", title: "ريحة منعشة", desc: "عطور تدوم وانتعاش يدوم" },
+        { icon: "🛡️", title: "ثقة وأمان", desc: "نهتم بكل قطعة كأنها لنا" }
+      ],
+      videos: [
+        { id: "9lUOQU97hPs", title: "غسيل وكي الملابس" },
+        { id: "dHb-xhHGgDE", title: "تنظيف السجاد والمفروشات" },
+        { id: "OaEdFlaLctU", title: "الرفا وإصلاح الملابس" },
+        { id: "xwjCpjaED94", title: "استلام وتسليم الطلبات" },
+        { id: "c20UXz8G_cI", title: "جولة داخل المختار كلين" }
+      ],
+      orders: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState(msg = "تم الحفظ محلياً.") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      const el = document.getElementById("dashStatus");
+      if (el) el.textContent = msg;
+    }
+
+    function extractYouTubeId(val) {
+      const s = (val || "").trim();
+      const m = s.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : s;
+    }
+
+    function cleanPhone(p) {
+      const digits = (p || "").replace(/\D/g, "");
+      if (digits.startsWith("20")) return digits;
+      if (digits.startsWith("0")) return "2" + digits;
+      return digits || "201118072353";
+    }
+
+    function renderAll() {
+      const wa = `https://wa.me/${cleanPhone(state.phone)}`;
+      document.getElementById("brandName").textContent = state.name;
+      document.getElementById("brandSlogan").textContent = state.slogan;
+      document.getElementById("heroTitle").textContent = `${state.name} — النظافة على أصولها`;
+      document.getElementById("topPhoneLink").textContent = `📞 ${state.phone}`;
+      document.getElementById("topPhoneLink").href = `tel:${state.phone}`;
+      document.getElementById("callHero").href = `tel:${state.phone}`;
+      document.getElementById("footPhone").textContent = state.phone;
+      document.getElementById("footPhone").href = `tel:${state.phone}`;
+      document.getElementById("waHeader").href = wa;
+      document.getElementById("waHero").href = wa;
+      document.getElementById("footText").innerHTML = `<b>${state.name}</b> — نظافة تليق بيك (${state.area})`;
+
+      document.getElementById("pillarsList").innerHTML = state.pillars.map(p => `
+        <article class="pillar">
+          <div class="pillar-ico" aria-hidden="true">${p.icon}</div>
+          <div>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      const stops = [
+        { title: `1. نقطة البداية: ${state.origin}`, sub: "تجهيز الطلب وتحديد المندوب" },
+        ...state.nearby.map((place, i) => ({
+          title: `${i + 2}. محطة مجاورة: ${place}`,
+          sub: "استلام / تسليم حسب الموعد"
+        })),
+        { title: `${state.nearby.length + 2}. الوجهة النهائية: ${state.destination}`, sub: "تأكيد التسليم والتقييم" }
+      ];
+      document.getElementById("routeStepper").innerHTML = stops.map(s => `
+        <div class="stop">
+          <strong>${s.title}</strong>
+          <small>${s.sub}</small>
+        </div>
+      `).join("");
+
+      document.getElementById("nearbyChips").innerHTML = state.nearby.map((place, idx) => `
+        <span class="chip">
+          📍 ${place}
+          <button type="button" title="حذف" onclick="removePlace(${idx})">×</button>
+        </span>
+      `).join("");
+
+      document.getElementById("videoGrid").innerHTML = state.videos.map((v, i) => `
+        <article class="video-card">
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube.com/embed/${v.id}"
+              title="${v.title}"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-meta">
+            <h3>${i + 1}. ${v.title}</h3>
+            <a class="yt-link" href="https://youtu.be/${v.id}" target="_blank" rel="noopener noreferrer">يوتيوب</a>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("inpName").value = state.name;
+      document.getElementById("inpSlogan").value = state.slogan;
+      document.getElementById("inpPhone").value = state.phone;
+      document.getElementById("inpArea").value = state.area;
+      document.getElementById("inpOrigin").value = state.origin;
+      document.getElementById("inpDest").value = state.destination;
+
+      const sel = document.getElementById("selVideoIdx");
+      const currentIdx = sel.value ? Number(sel.value) : 0;
+      sel.innerHTML = state.videos.map((v, i) => `<option value="${i}">فيديو ${i + 1}: ${v.title}</option>`).join("");
+      sel.value = String(currentIdx);
+      syncVideoInputs();
+
+      document.getElementById("ordersList").innerHTML = state.orders.length
+        ? state.orders.map(o => `<div class="stop"><strong>${o.client} — ${o.service}</strong><small>المكان: ${o.place} | ${o.time}</small></div>`).join("")
+        : `<small style="color:var(--muted)">لا توجد طلبات مسجلة بعد.</small>`;
+    }
+
+    function syncVideoInputs() {
+      const idx = Number(document.getElementById("selVideoIdx").value || 0);
+      const v = state.videos[idx] || state.videos[0];
+      document.getElementById("inpVidTitle").value = v.title;
+      document.getElementById("inpVidId").value = v.id;
+    }
+
+    window.removePlace = function(idx) {
+      if (state.nearby.length <= 1) {
+        document.getElementById("dashStatus").textContent = "يجب الإبقاء على مكان واحد على الأقل.";
+        return;
+      }
+      state.nearby.splice(idx, 1);
+      saveState("تم حذف المكان المجاور.");
+    };
+
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach(p => p.hidden = true);
+        document.getElementById("tab-" + btn.dataset.tab).hidden = false;
+      });
+    });
+
+    const grid = document.getElementById("videoGrid");
+    document.getElementById("modeShortsBtn").addEventListener("click", () => {
+      grid.classList.add("shorts-mode");
+      document.getElementById("modeShortsBtn").classList.add("active");
+      document.getElementById("modeWideBtn").classList.remove("active");
+    });
+    document.getElementById("modeWideBtn").addEventListener("click", () => {
+      grid.classList.remove("shorts-mode");
+      document.getElementById("modeWideBtn").classList.add("active");
+      document.getElementById("modeShortsBtn").classList.remove("active");
+    });
+
+    document.getElementById("openMapsRouteBtn").addEventListener("click", () => {
+      const q = encodeURIComponent(`${state.origin} ${state.nearby.join(" ")}`);
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("saveInfoBtn").addEventListener("click", () => {
+      state.name = document.getElementById("inpName").value.trim() || DEFAULT_STATE.name;
+      state.slogan = document.getElementById("inpSlogan").value.trim() || DEFAULT_STATE.slogan;
+      state.phone = document.getElementById("inpPhone").value.trim() || DEFAULT_STATE.phone;
+      state.area = document.getElementById("inpArea").value.trim() || DEFAULT_STATE.area;
+      saveState("تم حفظ بيانات الهوية.");
+    });
+
+    document.getElementById("saveRouteBtn").addEventListener("click", () => {
+      state.origin = document.getElementById("inpOrigin").value.trim() || state.origin;
+      state.destination = document.getElementById("inpDest").value.trim() || state.destination;
+      saveState("تم تحديث خط المسار.");
+    });
+
+    document.getElementById("addPlaceBtn").addEventListener("click", () => {
+      const p = document.getElementById("inpPlace").value.trim();
+      if (!p) return;
+      state.nearby.push(p);
+      document.getElementById("inpPlace").value = "";
+      saveState(`تمت إضافة "${p}" للأماكن المجاورة.`);
+    });
+
+    document.getElementById("selVideoIdx").addEventListener("change", syncVideoInputs);
+    document.getElementById("saveVideoBtn").addEventListener("click", () => {
+      const idx = Number(document.getElementById("selVideoIdx").value || 0);
+      state.videos[idx].title = document.getElementById("inpVidTitle").value.trim() || state.videos[idx].title;
+      const newId = extractYouTubeId(document.getElementById("inpVidId").value);
+      if (newId) state.videos[idx].id = newId;
+      saveState(`تم تحديث الفيديو ${idx + 1}.`);
+    });
+
+    document.getElementById("addOrderBtn").addEventListener("click", () => {
+      const client = document.getElementById("inpClient").value.trim() || "عميل";
+      const service = document.getElementById("inpService").value.trim() || "غسيل وكي";
+      const place = document.getElementById("inpClientPlace").value.trim() || state.area;
+      state.orders.unshift({ client, service, place, time: new Date().toLocaleTimeString("ar-EG") });
+      saveState("تم تسجيل الطلب.");
+      const txt = encodeURIComponent(`طلب جديد - ${state.name}\nالعميل: ${client}\nالخدمة: ${service}\nالمكان: ${place}`);
+      window.open(`https://wa.me/${cleanPhone(state.phone)}?text=${txt}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mokhtar-clean-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("dashStatus").textContent = "تم تصدير النسخة الاحتياطية JSON.";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState("تمت استعادة الإعدادات الافتراضية.");
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
