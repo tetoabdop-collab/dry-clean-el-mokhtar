@@ -82,6 +82,26 @@
       border-radius: 14px;
       display: block;
     }
+
+    /* فيديو يوتيوب متجاوب */
+    .video-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #082d58;
+      box-shadow: 0 6px 18px rgba(8, 45, 88, 0.08);
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -100,6 +120,7 @@
       </a>
       <nav id="links">
         <a href="#services">الخدمات</a>
+        <a href="#video">الفيديوهات</a>
         <a href="#order">اطلب الآن</a>
         <a class="call" href="tel:01118072353">اتصل بنا</a>
         <a class="wa" href="https://wa.me/201118072353" target="_blank" rel="noopener">واتساب</a>
@@ -141,6 +162,64 @@
       </div>
     </section>
 
+    <section class="wrap" id="video">
+      <div class="heading">
+        <span>جولة سريعة</span>
+        <h2>فيديوهات المختار كلين</h2>
+      </div>
+      <div class="cards">
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID_1"
+            title="فيديو المختار كلين 1"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID_2"
+            title="فيديو المختار كلين 2"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID_3"
+            title="فيديو المختار كلين 3"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID_4"
+            title="فيديو المختار كلين 4"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID_5"
+            title="فيديو المختار كلين 5"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
     <section class="order-section wrap" id="order">
       <h2>اطلب استلام وتسليم</h2>
       <a class="wa" href="https://wa.me/201118072353" target="_blank" rel="noopener">تواصل واتساب</a>
@@ -156,6 +235,3 @@
   </footer>
 </body>
 </html>
-ج
-طكك
-ج
