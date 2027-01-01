@@ -1,345 +1,444 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>داري كلين المختار | النظافة على أصولها</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --royal-blue: #0A2463;
-            --dark-blue: #06163E;
-            --royal-yellow: #FFD100;
-            --yellow-hover: #E5BC00;
-            --light-bg: #F4F7FC;
-            --white: #FFFFFF;
-            --text-dark: #1E293B;
-            --text-muted: #64748B;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background: var(--light-bg); color: var(--text-dark); line-height: 1.6; }
-
-        header {
-            background: var(--royal-blue); color: var(--white);
-            padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-        }
-        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; color: var(--white); text-decoration: none; }
-        .logo i { color: var(--royal-yellow); background: rgba(255,209,0,0.15); padding: 9px; border-radius: 10px; }
-        .header-meta { font-size: 0.84rem; color: #E2E8F0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-        .header-meta i { color: var(--royal-yellow); margin-left: 4px; }
-
-        .cta-btn {
-            background: var(--royal-yellow); color: var(--royal-blue);
-            padding: 9px 15px; border-radius: 8px; border: none; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem;
-        }
-        .cta-btn:hover { background: var(--yellow-hover); }
-
-        .hero {
-            background: linear-gradient(135deg, var(--royal-blue), var(--dark-blue));
-            color: var(--white); padding: 52px 5%; text-align: center; border-bottom: 5px solid var(--royal-yellow);
-        }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(255,209,0,0.15); color: var(--royal-yellow);
-            padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 12px;
-            border: 1px solid rgba(255,209,0,0.4);
-        }
-        .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 8px; }
-        .hero h1 span { color: var(--royal-yellow); }
-        .hero p { color: #CBD5E1; max-width: 780px; margin: 0 auto 16px; }
-
-        .goal-strip {
-            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,209,0,0.35);
-            padding: 10px 18px; border-radius: 12px; margin-bottom: 18px; font-weight: 700;
-        }
-        .goal-strip span { color: var(--royal-yellow); }
-
-        .smart-router {
-            background: var(--white); max-width: 680px; margin: 0 auto; padding: 8px;
-            border-radius: 12px; display: flex; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-        }
-        .smart-router input { flex: 1; border: none; outline: none; padding: 12px 16px; font-size: 1rem; }
-
-        .section-container { padding: 48px 5%; max-width: 1320px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 30px; }
-        .section-title h2 { font-size: 1.85rem; color: var(--royal-blue); font-weight: 800; }
-        .section-title p { color: var(--text-muted); }
-
-        .characters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .char-card {
-            background: var(--white); border-radius: 18px; overflow: hidden;
-            box-shadow: 0 6px 20px rgba(10,36,99,0.08); border-top: 5px solid var(--royal-blue);
-            transition: 0.3s; display: flex; flex-direction: column;
-        }
-        .char-card.featured { border-top-color: var(--royal-yellow); }
-        .char-card.active-speaking { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(255,209,0,0.45); }
-
-        .avatar-box { width: 100%; height: 265px; background: var(--dark-blue); overflow: hidden; }
-        .avatar-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-
-        .char-body { padding: 18px; text-align: center; flex: 1; display: flex; flex-direction: column; }
-        .char-role { font-size: 0.84rem; font-weight: 700; color: var(--royal-blue); background: rgba(255,209,0,0.28); padding: 3px 12px; border-radius: 20px; align-self: center; margin-bottom: 8px; }
-        .char-body h3 { font-size: 1.25rem; color: var(--dark-blue); margin-bottom: 6px; }
-        .voice-badge { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
-        .char-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
-
-        .voice-btn {
-            width: 100%; background: var(--royal-blue); color: var(--white); border: none;
-            padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
-        }
-        .voice-btn:hover { background: var(--dark-blue); color: var(--royal-yellow); }
-
-        #dialog-box {
-            max-width: 860px; margin: 24px auto 0; background: var(--royal-blue); color: var(--white);
-            padding: 16px 20px; border-radius: 14px; border-right: 6px solid var(--royal-yellow);
-            display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        }
-        #dialog-box i { color: var(--royal-yellow); font-size: 1.7rem; }
-
-        /* تبويبات صفحات مراحل المغسلة */
-        .stage-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
-        .stage-tab {
-            background: var(--white); color: var(--royal-blue); border: 2px solid var(--royal-blue);
-            padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
-        }
-        .stage-tab.active, .stage-tab:hover { background: var(--royal-blue); color: var(--royal-yellow); }
-
-        .stage-panel {
-            background: var(--white); border-radius: 18px; padding: 24px;
-            box-shadow: 0 6px 20px rgba(10,36,99,0.08); border-top: 5px solid var(--royal-blue);
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: center;
-        }
-        .stage-media { border-radius: 14px; overflow: hidden; background: var(--dark-blue); max-height: 420px; }
-        .stage-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .stage-info h3 { font-size: 1.45rem; color: var(--royal-blue); margin-bottom: 8px; }
-        .stage-info ul { list-style: none; margin: 12px 0 18px; display: grid; gap: 6px; color: var(--text-dark); }
-        .stage-info li i { color: var(--royal-yellow); margin-left: 6px; }
-
-        /* شبكة قبل وبعد البقع */
-        .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-        .ba-card {
-            background: var(--white); border-radius: 16px; overflow: hidden;
-            box-shadow: 0 6px 18px rgba(10,36,99,0.08); border-top: 4px solid var(--royal-yellow);
-            display: flex; flex-direction: column;
-        }
-        .ba-card img { width: 100%; height: 320px; object-fit: cover; object-position: top; display: block; }
-        .ba-card .body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-        .ba-card h4 { color: var(--dark-blue); font-size: 1.05rem; }
-
-        .report-card {
-            max-width: 860px; margin: 0 auto; background: var(--white); border-radius: 18px;
-            padding: 24px; box-shadow: 0 6px 20px rgba(10,36,99,0.08); border-top: 5px solid var(--royal-yellow);
-        }
-        .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-        .report-grid label { font-size: 0.9rem; font-weight: 700; color: var(--dark-blue); display: flex; flex-direction: column; gap: 6px; }
-        .report-grid input { padding: 9px 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 0.95rem; }
-        .report-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .report-actions .voice-btn { width: auto; }
-        #karmaReportOutput { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.95rem; }
-
-        footer { background: var(--dark-blue); color: var(--white); text-align: center; padding: 24px 5%; margin-top: 30px; }
-        footer span { color: var(--royal-yellow); font-weight: 700; }
-        footer .contact-line { font-size: 0.92rem; color: #E2E8F0; margin-bottom: 8px; }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 1.85rem; }
-            .smart-router { flex-direction: column; gap: 8px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داري كلين المختار</title>
+  <style>
+    :root {
+      --navy: #0A2463;
+      --gold: #FFD100;
+      --bg: #F4F6FB;
+      --card: #FFFFFF;
+      --text: #1B2432;
+      --muted: #5A677A;
+      --border: #DCE3F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .brand-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .brand-title { margin: 0; font-size: 1.35rem; color: var(--gold); }
+    .meta { font-size: 0.9rem; opacity: 0.95; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-navy { background: var(--navy); color: var(--gold); border: 1px solid var(--gold); }
+    .btn-light { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(10,36,99,0.05);
+    }
+    .section-head { margin: 0 0 6px; color: var(--navy); }
+    .section-sub { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+    .characters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .char-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #FAFBFD; display: flex; flex-direction: column; }
+    .char-img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; display: block; }
+    .char-card h4 { margin: 0 0 2px; color: var(--navy); }
+    .char-role { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+    .char-points { margin: 0 0 10px; padding-right: 18px; font-size: 0.86rem; color: var(--text); }
+    .char-points li { margin-bottom: 3px; }
+    .char-card .btn { margin-top: auto; justify-content: center; }
+    #audio-controls {
+      display: none; gap: 10px; align-items: center; justify-content: center;
+      flex-wrap: wrap; background: #EEF2FF; border: 1px solid var(--navy);
+      border-radius: 10px; padding: 10px; margin-top: 10px;
+    }
+    .trust-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+    .trust-item { background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; font-weight: 700; text-align: center; }
+    .trust-item span { color: var(--gold); display: block; font-size: 1rem; }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .tab-btn {
+      background: #fff; color: var(--navy); border: 2px solid var(--navy);
+      border-radius: 10px; padding: 9px 10px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: var(--gold); }
+    .badge {
+      display: inline-block; background: var(--gold); color: var(--navy);
+      font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem;
+    }
+    .stage-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; margin: 10px 0; display: block; }
+    .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .ba-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .ba-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th { background: #EEF2FF; color: var(--navy); }
+    .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+    .workflow-step { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #FAFBFD; font-size: 0.9rem; }
+    .note-box { background: #FFFBEB; border: 1px solid #F59E0B; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; margin-top: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 10px;
+      border: 1px solid var(--border); font-family: inherit;
+    }
+    .status-msg { margin-top: 8px; font-weight: 700; color: var(--navy); }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">داري كلين المختار</h1>
+          <div class="meta">35 سكة الحبانية، أحمد ماهر • واتساب/هاتف: 01118072353</div>
+        </div>
+        <div class="meta">السيدة زينب • الحلمية الجديدة • عابدين • وسط البلد</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-gold" type="button" onclick="playCharacterVoice('mokhtar')">🔊 عم مختار</button>
+        <a class="btn btn-light" href="https://wa.me/201118072353" target="_blank" rel="noopener">💬 حجز سريع واتساب</a>
+      </div>
+    </div>
+  </header>
 
-    <header>
-        <a href="#" class="logo"><i class="fa-solid fa-shirt"></i> داري كلين المختار</a>
-        <div class="header-meta">
-            <span><i class="fa-solid fa-location-dot"></i> 35 الحبانيه احمد ماهر الحبانيه</span>
-            <a href="tel:01118072353" style="color:var(--royal-yellow); text-decoration:none; font-weight:700;">
-                <i class="fa-solid fa-phone"></i> 01118072353
-            </a>
+  <main class="container">
+    <!-- الشخصيات والأصوات المنفصلة -->
+    <section class="card">
+      <h2 class="section-head">شخصيات المختار كلين — أربع شخصيات .. هدف واحد "رضاك"</h2>
+      <p class="section-sub">كل شخصية في دور مختلف علشان نخدمك بأفضل شكل — مع تشغيل صوت منفصل لكل شخصية.</p>
+      <div class="characters-grid">
+        <div class="char-card">
+          <img class="char-img" data-char-img="mokhtar" alt="عم مختار" onerror="this.style.display='none'" />
+          <h4>عم مختار</h4>
+          <div class="char-role">المدير وصاحب القرار</div>
+          <ul class="char-points">
+            <li>يشرف على الجودة والخدمة</li>
+            <li>يحل المشكلات ويتابع الأداء</li>
+            <li>يستمع للاقتراحات والشكاوى</li>
+          </ul>
+          <button class="btn btn-navy" type="button" onclick="playCharacterVoice('mokhtar')">استمع لصوته</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="cta-btn" onclick="speakCharacter('mokhtar')">
-                <i class="fa-solid fa-volume-high"></i> عم مختار
-            </button>
-            <a class="cta-btn" id="headerWaBtn" target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i> حجز سريع
-            </a>
+        <div class="char-card">
+          <img class="char-img" data-char-img="zizo" alt="زيزو" onerror="this.style.display='none'" />
+          <h4>زيزو</h4>
+          <div class="char-role">المساعد الإداري</div>
+          <ul class="char-points">
+            <li>مسؤول عن الأسعار والحجوزات</li>
+            <li>ينظم المواعيد ويوضح التكلفة</li>
+            <li>يتابع طلبك خطوة بخطوة</li>
+          </ul>
+          <button class="btn btn-navy" type="button" onclick="playCharacterVoice('zizo')">استمع لصوته</button>
         </div>
-    </header>
+        <div class="char-card">
+          <img class="char-img" data-char-img="ragab" alt="عم رجب" onerror="this.style.display='none'" />
+          <h4>عم رجب</h4>
+          <div class="char-role">مسؤول التشغيل</div>
+          <ul class="char-points">
+            <li>غسيل وكي وصبغة ومعالجة بقع</li>
+            <li>يشرف على جودة التنفيذ</li>
+            <li>يتابع الاستلام والتسليم</li>
+          </ul>
+          <button class="btn btn-navy" type="button" onclick="playCharacterVoice('ragab')">استمع لصوته</button>
+        </div>
+        <div class="char-card">
+          <img class="char-img" data-char-img="bakkar" alt="بكار" onerror="this.style.display='none'" />
+          <h4>بكار</h4>
+          <div class="char-role">مسؤول التسويق والشراكات</div>
+          <ul class="char-points">
+            <li>يبحث عن شركاء ومغاسل جديدة</li>
+            <li>يجذب العملاء ويدير العروض</li>
+            <li>التسويق بالعمولة والشراكات</li>
+          </ul>
+          <button class="btn btn-navy" type="button" onclick="playCharacterVoice('bakkar')">استمع لصوته</button>
+        </div>
+      </div>
 
-    <section class="hero">
-        <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> النظافة على أصولها</div>
-        <h1>فريق <span>داري كلين المختار</span></h1>
-        <p>35 الحبانيه احمد ماهر الحبانيه | 01118072353 — نصل إلى: السيدة زينب، الحلمية الجديدة، عابدين، ووسط البلد[span_33](start_span)[span_33](end_span)[span_34](start_span)[span_34](end_span)[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span).</p>
-        <div class="goal-strip">
-            هدف أول يوم: <span>40 زبون</span> |
-            المتبقي: <span id="heroRemaining">40</span> |
-            ترشيح بدون إعلان: <span id="heroReferrals">0</span>
-        </div>
-        <div class="smart-router">
-            <input type="text" id="userQuery" placeholder="اكتب طلبك: غسيل، مكواة، صبغة، ستائر، مفروشات، أنتريهات، كوتشات، أو بقع...">
-            <button class="cta-btn" onclick="routeCustomer()">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> توجيه تلقائي
-            </button>
-        </div>
+      <div id="audio-controls">
+        <span id="audio-status" style="font-weight:700; color:var(--navy);"></span>
+        <button class="btn btn-navy" type="button" onclick="stopAllVoices()">إيقاف الصوت</button>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item"><span>جودة مضمونة</span>أعلى معايير النظافة</div>
+        <div class="trust-item"><span>استلام وتسليم</span>لراحتك في بيتك</div>
+        <div class="trust-item"><span>24 ساعة</span>متاحين طوال اليوم</div>
+        <div class="trust-item"><span>خدمة سريعة</span>نحن هنا لراحتك دائماً</div>
+      </div>
     </section>
 
-    <section class="section-container" id="characters">
-        <div class="section-title">
-            <h2>الشخصيات الـ 4 في مكانها</h2>
-            <p>اضغط على أي شخصية لسماع صوتها وطريقة ترحيبها</p>
-        </div>
-
-        <div class="characters-grid">
-            <div class="char-card featured" id="card-mokhtar">
-                <div class="avatar-box"><img src="mokhtar.jpg" alt="عم مختار المدير العام"></div>
-                <div class="char-body">
-                    <span class="char-role">المدير العام</span>
-                    <h3>عم مختار</h3>
-                    <div class="voice-badge"><i class="fa-solid fa-wave-square"></i> نبرة وقورة وهادئة</div>
-                    <p>يستقبل العملاء، يشرح الخدمات والأسعار، يتابع الطلبات، ويوجه الفريق[span_37](start_span)[span_37](end_span).</p>
-                    <button class="voice-btn" onclick="speakCharacter('mokhtar')"><i class="fa-solid fa-microphone"></i> تحدث مع عم مختار</button>
-                </div>
-            </div>
-
-            <div class="char-card" id="card-ragab">
-                <div class="avatar-box"><img src="ragab.jpg" alt="عم رجب فني التشغيل"></div>
-                <div class="char-body">
-                    <span class="char-role">فني التشغيل</span>
-                    <h3>عم رجب</h3>
-                    <div class="voice-badge"><i class="fa-solid fa-wave-square"></i> نبرة عملية وحماسية</div>
-                    <p>مسؤول عن الغسيل والدراي كلين، المكواة بالبخار، الصبغة، وفساتين السهرة[span_38](start_span)[span_38](end_span).</p>
-                    <button class="voice-btn" onclick="speakCharacter('ragab')"><i class="fa-solid fa-microphone"></i> تحدث مع عم رجب</button>
-                </div>
-            </div>
-
-            <div class="char-card" id="card-zizo">
-                <div class="avatar-box"><img src="zizo.jpg" alt="زيزو مساعد المدير"></div>
-                <div class="char-body">
-                    <span class="char-role">مساعد المدير</span>
-                    <h3>زيزو</h3>
-                    <div class="voice-badge"><i class="fa-solid fa-wave-square"></i> نبرة ودودة وسريعة</div>
-                    <p>يستقبل طلبات العملاء، يساعد في اختيار الخدمة، يسجل البيانات، ويوجه لواتساب[span_39](start_span)[span_39](end_span).</p>
-                    <button class="voice-btn" onclick="speakCharacter('zizo')"><i class="fa-solid fa-microphone"></i> تحدث مع زيزو</button>
-                </div>
-            </div>
-
-            <div class="char-card" id="card-karma">
-                <div class="avatar-box"><img src="karma.jpg" alt="كارما مسؤولة التسويق"></div>
-                <div class="char-body">
-                    <span class="char-role">التسويق والعروض</span>
-                    <h3>كارما</h3>
-                    <div class="voice-badge"><i class="fa-solid fa-wave-square"></i> نبرة حيوية ومبهجة</div>
-                    <p>تقدم العروض والباقات، تجذب العملاء الجدد، وتنسق الترشيحات والتقرير اليومي[span_40](start_span)[span_40](end_span).</p>
-                    <button class="voice-btn" onclick="speakCharacter('karma')"><i class="fa-solid fa-microphone"></i> تحدث مع كارما</button>
-                </div>
-            </div>
-        </div>
-
-        <div id="dialog-box">
-            <div style="display:flex; align-items:center; gap:14px;">
-                <i class="fa-solid fa-comment-dots"></i>
-                <div>
-                    <strong id="dialog-name" style="color: var(--royal-yellow); display: block;"></strong>
-                    <span id="dialog-text"></span>
-                </div>
-            </div>
-            <a class="cta-btn" id="dialogWaBtn" target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i> إكمال عبر زيزو
-            </a>
-        </div>
+    <!-- مراحل الخدمة الست -->
+    <section class="card">
+      <h2 class="section-head">مراحل الخدمة الست</h2>
+      <div class="tabs" id="stage-tabs"></div>
+      <div id="stage-content" style="margin-top:12px;"></div>
     </section>
 
-    <section class="section-container" id="stages">
-        <div class="section-title">
-            <h2>صفحات مراحل المغسلة</h2>
-            <p>اختر المرحلة لعرض تفاصيل التشغيل والصورة المخصصة لها</p>
+    <!-- قبل وبعد -->
+    <section class="card">
+      <h2 class="section-head">نتائج قبل وبعد</h2>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <img src="before-after-1.jpg" alt="قبل وبعد 1" onerror="hideBrokenImg(this)" />
+          <div>بدل رسمية وسترات</div>
         </div>
-
-        <div class="stage-tabs" id="stageTabs">
-            <button class="stage-tab active" data-stage="washing" onclick="selectStage('washing')">غسيل ودراي كلين</button>
-            <button class="stage-tab" data-stage="ironing" onclick="selectStage('ironing')">مكواة بالبخار</button>
-            <button class="stage-tab" data-stage="dyeing" onclick="selectStage('dyeing')">صبغة ورفا وترزي</button>
-            <button class="stage-tab" data-stage="curtains" onclick="selectStage('curtains')">ستائر ومفروشات</button>
-            <button class="stage-tab" data-stage="sofas" onclick="selectStage('sofas')">أنتريهات ومراتب</button>
-            <button class="stage-tab" data-stage="shoes" onclick="selectStage('shoes')">كوتشات وأحذية</button>
+        <div class="ba-card">
+          <img src="before-after-2.jpg" alt="قبل وبعد 2" onerror="hideBrokenImg(this)" />
+          <div>ستائر ومفروشات</div>
         </div>
-
-        <div class="stage-panel" id="stagePanel">
-            <div class="stage-media">
-                <img id="stageImg" src="1798808870797.jpg" alt="مراحل المغسلة">
-            </div>
-            <div class="stage-info">
-                <span class="char-role" id="stageLead">بإشراف عم رجب</span>
-                <h3 id="stageTitle">غسيل ودراي كلين</h3>
-                <p id="stageDesc">فرز الأقمشة حسب النوع واللون ومعالجة البقع قبل الدورة لضمان الحفاظ على النسيج.</p>
-                <ul id="stageBullets">
-                    <li><i class="fa-solid fa-check"></i> مناسب للملابس اليومية والبدل الرسمية</li>
-                    <li><i class="fa-solid fa-check"></i> تعقيم وتغليف يحافظ على الرائحة</li>
-                    <li><i class="fa-solid fa-check"></i> استلام وتسليم لباب البيت</li>
-                </ul>
-                <a class="voice-btn" id="stageWaBtn" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-whatsapp"></i> اطلب هذه المرحلة على واتساب
-                </a>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <section class="section-container" id="before-after">
-        <div class="section-title">
-            <h2>صفحة تسويق إزالة البقع (قبل وبعد)</h2>
-            <p>نتائج عملية من شغل داري كلين المختار لإقناع العملاء بدون إعلانات[span_41](start_span)[span_41](end_span)[span_42](start_span)[span_42](end_span)[span_43](start_span)[span_43](end_span)[span_44](start_span)[span_44](end_span)[span_45](start_span)[span_45](end_span)</p>
-        </div>
+    <!-- منظومة العمل ودورة العمل اليومية -->
+    <section class="card">
+      <h2 class="section-head">منظومة العمل ودورة العمل اليومية</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>الأداة</th>
+              <th>الدور التشغيلي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Google Maps</strong></td><td>العثور على شركات ومغاسل وأماكن عمل منشورة للعامة</td></tr>
+            <tr><td><strong>Google Sheets</strong></td><td>تسجيل العملاء والفرص ومتابعة التواصل</td></tr>
+            <tr><td><strong>Supabase</strong></td><td>قاعدة بيانات مركزية للموقع والطلبات والشركاء + تخزين الوسائط</td></tr>
+            <tr><td><strong>WhatsApp Business</strong></td><td>التواصل مع العملاء والشركات والشركاء</td></tr>
+            <tr><td><strong>موقع المختار كلين</strong></td><td>استقبال الطلبات والاستفسارات وتسجيل المهتمين</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="ba-grid">
-            <div class="ba-card">
-                <img src="1798809021434.jpg" alt="إزالة بقع القمصان قبل وبعد">
-                <div class="body">
-                    <h4>بقع القمصان والملابس البيضاء[span_46](start_span)[span_46](end_span)[span_47](start_span)[span_47](end_span)</h4>
-                    <a class="voice-btn" href="#karma-report" onclick="setTopService('إزالة بقع القمصان')">
-                        <i class="fa-solid fa-chart-line"></i> تسجيل في تقرير كارما
-                    </a>
-                </div>
-            </div>
+      <div class="workflow-grid">
+        <div class="workflow-step"><strong>1. البحث والتجميع:</strong> جمع الفرص والشركات من المصادر العامة.</div>
+        <div class="workflow-step"><strong>2. المراجعة والتحقق:</strong> مراجعة الاسم والنشاط ووسيلة التواصل قبل التسجيل.</div>
+        <div class="workflow-step"><strong>3. التصنيف والمتابعة:</strong> تصنيف الفرص ومتابعتها في Sheets وWhatsApp.</div>
+      </div>
 
-            <div class="ba-card">
-                <img src="1798809076646.jpg" alt="إزالة بقع البدل والزيوت قبل وبعد">
-                <div class="body">
-                    <h4>بقع الزيوت والشحوم والبدل[span_48](start_span)[span_48](end_span)[span_49](start_span)[span_49](end_span)</h4>
-                    <a class="voice-btn" href="#karma-report" onclick="setTopService('غسيل جاف وبدل')">
-                        <i class="fa-solid fa-chart-line"></i> تسجيل في تقرير كارما
-                    </a>
-                </div>
-            </div>
-
-            <div class="ba-card">
-                <img src="1798809087318.jpg" alt="تنظيف الأنتريهات قبل وبعد">
-                <div class="body">
-                    <h4>تنظيف الأنتريهات والصالونات بالبخار[span_50](start_span)[span_50](end_span)[span_51](start_span)[span_51](end_span)</h4>
-                    <a class="voice-btn" href="#karma-report" onclick="setTopService('تنظيف أنتريهات')">
-                        <i class="fa-solid fa-chart-line"></i> تسجيل في تقرير كارما
-                    </a>
-                </div>
-            </div>
-
-            <div class="ba-card">
-                <img src="1798808914099.jpg" alt="مقارنة 3 حالات لإزالة البقع">
-                <div class="body">
-                    <h4>مقارنة شاملة: قهوة، زيوت، ومفروشات[span_52](start_span)[span_52](end_span)[span_53](start_span)[span_53](end_span)</h4>
-                    <a class="voice-btn" href="#karma-report" onclick="setTopService('إزالة بقع قبل وبعد')">
-                        <i class="fa-solid fa-chart-line"></i> تسجيل في تقرير كارما
-                    </a>
-                </div>
-            </div>
-        </div>
+      <div class="note-box">
+        <strong>مهم:</strong> الأدوات دي لا تعني أن الموقع سيبحث تلقائياً بمجرد وضع الكود؛ نربطها ونجهز طريقة البحث والتخزين خطوة بخطوة، وأي بيانات تُعرض يجب أن تكون حقيقية ويمكن التحقق منها.
+      </div>
     </section>
 
-    <section class="section-container" id="karma-report">
-        <div class="section-title">
-            <h2>تقرير كارما اليومي</h2>
-            <p>متابعة العملاء الحقيقيين والترشيحات بدون إعلانات[span_54](start_span)[
+    <!-- نموذج الطلب والربط -->
+    <section class="card">
+      <h2 class="section-head">تسجيل طلب أو فرصة شراكة</h2>
+      <form id="lead-form" onsubmit="submitLead(event)">
+        <div class="form-grid">
+          <input type="text" id="lead-name" placeholder="الاسم أو اسم الشركة" required />
+          <input type="tel" id="lead-phone" placeholder="رقم الموبايل / واتساب" required />
+          <select id="lead-area">
+            <option value="السيدة زينب">السيدة زينب</option>
+            <option value="الحلمية الجديدة">الحلمية الجديدة</option>
+            <option value="عابدين">عابدين</option>
+            <option value="وسط البلد">وسط البلد</option>
+          </select>
+          <select id="lead-type">
+            <option value="طلب عميل">طلب عميل</option>
+            <option value="شراكة / شركة">شراكة / شركة</option>
+          </select>
+        </div>
+        <textarea id="lead-notes" rows="3" placeholder="تفاصيل الخدمة أو الموعد..." style="margin-top:10px;"></textarea>
+        <div class="top-actions">
+          <button class="btn btn-gold" type="submit">إرسال للواتساب وSupabase</button>
+          <button class="btn btn-light" type="button" onclick="copySheetRow()">نسخ سطر لـ Google Sheets</button>
+        </div>
+        <div id="form-status" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+    const SUPABASE_BUCKET = "media";
+
+    const STAGES = [
+      { key: "dryclean", title: "غسيل ودراي كلين", supervisor: "بإشراف عم رجب", img: "stage-dryclean.jpg", desc: "فرز الأقمشة حسب النوع واللون ومعالجة البقع قبل الدورة للحفاظ على النسيج." },
+      { key: "steam", title: "مكواة بالبخار", supervisor: "بإشراف عم رجب", img: "stage-steam.jpg", desc: "فرد وتنعيم آمن للبدل والقمصان والملابس الحساسة." },
+      { key: "dye", title: "صبغة ورفا وترزي", supervisor: "بإشراف عم رجب", img: "stage-dye.jpg", desc: "إصلاحات دقيقة وتجديد ألوان مختارة باحترافية." },
+      { key: "curtains", title: "ستائر ومفروشات", supervisor: "بإشراف عم رجب", img: "stage-curtains.jpg", desc: "تنظيف عميق يحافظ على شكل الستائر والمفروشات." },
+      { key: "sofa", title: "أنتريهات ومراتب", supervisor: "بإشراف عم رجب", img: "stage-sofa.jpg", desc: "إزالة الأتربة والبقع مع تجفيف مدروس." },
+      { key: "shoes", title: "كوتشات وأحذية", supervisor: "بإشراف عم رجب", img: "stage-shoes.jpg", desc: "تنظيف وتعقيم مناسب لخامات الجلد والقماش." }
+    ];
+
+    const VOICE_PROFILES = {
+      mokhtar: {
+        label: "عم مختار",
+        file: `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/mokhtar.mp3`,
+        text: "أهلاً بيك في بيتك، داري كلين المختار على أصولها.",
+        pitch: 0.75, rate: 0.88
+      },
+      zizo: {
+        label: "زيزو",
+        file: `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/zizo.mp3`,
+        text: "أنا معاك في أي طلب، هنسقلك المواعيد والتفاصيل فوراً.",
+        pitch: 1.15, rate: 1.12
+      },
+      ragab: {
+        label: "عم رجب",
+        file: `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/ragab.mp3`,
+        text: "نظافة تليق بثقتك، الغسيل والكي والبقع في أيد أمينة.",
+        pitch: 0.92, rate: 1.05
+      },
+      bakkar: {
+        label: "بكار",
+        file: `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/bakkar.mp3`,
+        text: "فرص أكثر ونجاح أكبر مع عروض وشراكات داري كلين المختار.",
+        pitch: 1.32, rate: 1.05
+      }
+    };
+
+    let currentAudio = null;
+
+    function hideBrokenImg(img) {
+      const card = img.closest(".ba-card");
+      if (card) card.style.display = "none";
+      else img.style.display = "none";
+    }
+
+    function loadCharacterImages() {
+      if (SUPABASE_URL.includes("YOUR_PROJECT")) return;
+      const map = {
+        mokhtar: "mokhtar.jpg",
+        zizo: "zizo.jpg",
+        ragab: "ragab.jpg",
+        bakkar: "bakkar.jpg"
+      };
+      document.querySelectorAll("[data-char-img]").forEach((img) => {
+        const key = img.getAttribute("data-char-img");
+        if (map[key]) {
+          img.src = `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${map[key]}`;
+        }
+      });
+    }
+
+    function renderStages(activeIndex = 0) {
+      const tabsEl = document.getElementById("stage-tabs");
+      tabsEl.innerHTML = "";
+      STAGES.forEach((st, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (idx === activeIndex ? " active" : "");
+        btn.textContent = st.title;
+        btn.onclick = () => renderStages(idx);
+        tabsEl.appendChild(btn);
+      });
+
+      const current = STAGES[activeIndex];
+      const contentEl = document.getElementById("stage-content");
+      contentEl.innerHTML = `
+        <span class="badge">${current.supervisor}</span>
+        <h3 style="margin:8px 0 4px; color:var(--navy);">${current.title}</h3>
+        <p style="margin:0 0 8px;">${current.desc}</p>
+        <img class="stage-img" src="${current.img}" alt="${current.title}" onerror="this.style.display='none'" />
+      `;
+    }
+
+    function stopAllVoices() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const bar = document.getElementById("audio-controls");
+      if (bar) bar.style.display = "none";
+    }
+
+    function playCharacterVoice(key) {
+      const profile = VOICE_PROFILES[key];
+      if (!profile) return;
+      stopAllVoices();
+
+      const bar = document.getElementById("audio-controls");
+      const status = document.getElementById("audio-status");
+      if (bar && status) {
+        status.textContent = `جاري تشغيل صوت: ${profile.label}`;
+        bar.style.display = "flex";
+      }
+
+      const audio = new Audio(profile.file);
+      currentAudio = audio;
+      audio.onended = () => stopAllVoices();
+      audio.onerror = () => {
+        currentAudio = null;
+        if ("speechSynthesis" in window) {
+          const utter = new SpeechSynthesisUtterance(profile.text);
+          utter.lang = "ar-EG";
+          utter.pitch = profile.pitch;
+          utter.rate = profile.rate;
+          const voices = window.speechSynthesis.getVoices();
+          const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
+          if (arVoice) utter.voice = arVoice;
+          utter.onend = () => stopAllVoices();
+          window.speechSynthesis.speak(utter);
+        }
+      };
+      audio.play().catch(() => audio.onerror());
+    }
+
+    function buildLeadData() {
+      return {
+        name: document.getElementById("lead-name").value.trim(),
+        phone: document.getElementById("lead-phone").value.trim(),
+        area: document.getElementById("lead-area").value,
+        type: document.getElementById("lead-type").value,
+        notes: document.getElementById("lead-notes").value.trim(),
+        created_at: new Date().toISOString()
+      };
+    }
+
+    async function submitLead(e) {
+      e.preventDefault();
+      const lead = buildLeadData();
+      const statusEl = document.getElementById("form-status");
+      statusEl.textContent = "جاري تجهيز الطلب...";
+
+      if (!SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_ANON_KEY")) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/leads_orders`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+            },
+            body: JSON.stringify(lead)
+          });
+          statusEl.textContent = "تم حفظ الطلب في Supabase وجاري فتح واتساب...";
+        } catch {
+          statusEl.textContent = "تعذر الحفظ التلقائي في Supabase، سيتم فتح واتساب مباشرة.";
+        }
+      } else {
+        statusEl.textContent = "تم تجهيز رسالة واتساب (أضف مفاتيح Supabase لتفعيل الحفظ المركزي).";
+      }
+
+      const msg = encodeURIComponent(
+        `طلب جديد - داري كلين المختار\nالنوع: ${lead.type}\nالاسم: ${lead.name}\nالهاتف: ${lead.phone}\nالمنطقة: ${lead.area}\nملاحظات: ${lead.notes || "-"}`
+      );
+      window.open(`https://wa.me/201118072353?text=${msg}`, "_blank", "noopener");
+    }
+
+    function copySheetRow() {
+      const lead = buildLeadData();
+      const row = [lead.created_at, lead.type, lead.name, lead.phone, lead.area, lead.notes].join("\t");
+      navigator.clipboard?.writeText(row);
+      document.getElementById("form-status").textContent = "تم نسخ سطر جاهز للصق في Google Sheets.";
+    }
+
+    renderStages(0);
+    loadCharacterImages();
+  </script>
+</body>
+</html>
