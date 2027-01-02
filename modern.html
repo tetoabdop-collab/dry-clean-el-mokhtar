@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المختار كلين | دراي كلين، بخار، استلام وتسليم</title>
-  <meta name="description" content="المختار كلين لخدمات الدراي كلين وإزالة البقع والبخار والاستلام والتوصيل في السيدة زينب، الحلمية الجديدة، عابدين، ووسط البلد." />
-  <meta property="og:title" content="المختار كلين — دراي كلين وتشغيل ذكي" />
-  <meta property="og:description" content="حجز ذكي، مسار لحظي، باقات عائلية، إدارة عمولات المغاسل الشريكة، وتقارير يومية." />
+  <title>المختار كلين | دراي كلين، بخار، استلام وتسليم وعناية الضيوف</title>
+  <meta name="description" content="المختار كلين لخدمات الدراي كلين وإزالة البقع والبخار والاستلام والتوصيل وعناية ملابس الضيوف في السيدة زينب، الحلمية الجديدة، عابدين، ووسط البلد." />
+  <meta property="og:title" content="المختار كلين — دراي كلين وتشغيل مؤسسي" />
+  <meta property="og:description" content="حجز ذكي، مسار لحظي، باقات عائلية، عناية بالضيوف، إدارة عمولات المغاسل الشريكة، وتقارير يومية." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,7 +59,7 @@
       border-radius: 22px;
       padding: 26px 18px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
@@ -106,6 +106,54 @@
     .btn-outline { background: #141414; color: var(--gold-light); border-color: var(--border-gold); }
     .btn-outline:hover { background: rgba(212, 175, 55, 0.14); }
 
+    /* ====== لمسة مؤسسية (شركات كبرى) ====== */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .trust-metric {
+      background: linear-gradient(180deg, #19150d 0%, #111111 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .trust-metric strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .trust-metric span {
+      color: var(--text-gray);
+      font-size: 0.78rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .step-card {
+      background: #101010;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-num {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
     .panel-box {
       background: var(--panel-bg);
       border: 1px solid var(--border-gold);
@@ -151,6 +199,27 @@
     .character-name { text-align: center; color: var(--gold-light); font-weight: 800; font-size: 1rem; }
     .character-role { text-align: center; color: var(--text-gray); font-size: 0.82rem; }
     .character-quote { font-size: 0.84rem; color: var(--text-white); text-align: center; min-height: 44px; }
+
+    .stain-preview-card {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: #0d0d0d;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stain-preview-card img {
+      width: 110px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: #18140c;
+    }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
     .form-grid.two-cols { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -303,7 +372,7 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge">استلام وتسليم من الباب • السيدة زينب • الحلمية • عابدين • وسط البلد</span>
+      <span class="badge">استلام وتسليم من الباب • السيدة زينب • الحلمية • عابدين • وسط البلد • Guest Care</span>
       <h1>المختار كلين</h1>
       <p class="address">35 سكة الحبانية، أحمد ماهر — هاتف: 01118072353</p>
       <div class="header-buttons">
@@ -313,27 +382,67 @@
         <a href="tel:01118072353" class="btn btn-outline"><i class="fa-solid fa-phone"></i> اتصال مباشر</a>
         <a href="#bookingPanel" class="btn btn-outline"><i class="fa-solid fa-calculator"></i> حاسبة الحجز</a>
         <button type="button" class="btn btn-outline" onclick="toggleOpsPanel()">
-          <i class="fa-solid fa-briefcase"></i> إدارة وتقارير الفريق
+          <i class="fa-solid fa-lock"></i> دخول الفريق
         </button>
       </div>
     </header>
+
+    <!-- مؤشرات التشغيل المؤسسي -->
+    <section class="trust-strip" aria-label="مؤشرات التشغيل">
+      <div class="trust-metric">
+        <strong>4 مناطق رئيسية</strong>
+        <span>السيدة زينب • الحلمية • عابدين • وسط البلد</span>
+      </div>
+      <div class="trust-metric">
+        <strong>Guest Garment Care</strong>
+        <span>خدمة سريعة للضيوف (+60 ج رسوم ثابتة)</span>
+      </div>
+      <div class="trust-metric">
+        <strong>شبكة شركاء</strong>
+        <span>تحويل منظم بالعمولة للمناطق الأبعد</span>
+      </div>
+      <div class="trust-metric">
+        <strong>تتبع بكود</strong>
+        <span>إيصال رقمي وتقارير يومية للفريق</span>
+      </div>
+    </section>
+
+    <!-- كيف نعمل -->
+    <section class="panel-box">
+      <h3>كيف نعمل بمعايير تشغيل ثابتة</h3>
+      <p>دورة خدمة واضحة من باب العميل أو الضيف حتى التسليم النهائي</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01 • الحجز والتوجيه</div>
+          <div style="font-size:0.86rem;color:var(--text-gray);">تحديد المسار (داخلي / Guest Care / شريك عمولة) وإصدار كود الطلب.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02 • الفحص والمعالجة</div>
+          <div style="font-size:0.86rem;color:var(--text-gray);">مراجعة البقع والأقمشة الحساسة وتطبيق المعالجة المناسبة.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03 • التغليف والتسليم</div>
+          <div style="font-size:0.86rem;color:var(--text-gray);">تغليف واقٍ، تسليم في الموعد، وتقفيل تقرير اليوم.</div>
+        </div>
+      </div>
+    </section>
 
     <!-- بانر العروض الموسمية -->
     <div id="promoBanner" class="panel-box" style="padding:12px 16px;text-align:center;border-style:dashed;">
       <span style="color:var(--gold-light);font-weight:700;font-size:0.9rem;">
         <i class="fa-solid fa-sparkles"></i>
-        <span id="promoText">عروض الموسم متاحة مع استلام وتسليم من الباب — احجز الآن</span>
+        <span id="promoText">أسعار مناسبة للمصريين تبدأ من 75 ج مع استلام وتسليم من الباب</span>
       </span>
     </div>
 
-    <!-- بحث سريع وترشيح وإحالة العملاء -->
+    <!-- بحث سريع وترشيح وإحالة وكارت جار -->
     <section id="discoveryPanel" class="panel-box">
       <h3>ابحث عن خدمتك أو رشّح المختار كلين</h3>
       <p>فلترة سريعة للخدمات والبقع، ترشيح تلقائي للباقة، ومشاركة رابط الإحالة</p>
 
       <div class="form-grid two-cols">
         <div class="field">
-          <label for="siteSearchInput">بحث سريع (مثال: بدلة، قهوة، سهرة، بطانية)</label>
+          <label for="siteSearchInput">بحث سريع (مثال: بدلة، قهوة، سهرة، بطانية، ضيوف)</label>
           <input type="search" id="siteSearchInput" placeholder="اكتب كلمة للبحث..." />
         </div>
         <div class="field">
@@ -342,6 +451,7 @@
             <option value="suit">شغل يومي / بدلات وقمصان</option>
             <option value="stain">بقعة صعبة أو قماش حساس</option>
             <option value="family">مفروشات وبطاطين للبيت</option>
+            <option value="guest">ضيف / شقة فندقية (Guest Care)</option>
             <option value="remote">منطقة بعيدة خارج التغطية المباشرة</option>
           </select>
         </div>
@@ -362,6 +472,30 @@
           <i class="fa-regular fa-copy"></i> نسخ رابط الترشيح
         </button>
       </div>
+
+      <!-- كارت ترشيح جار أو صديق -->
+      <div class="character-card" style="margin-top:12px;text-align:center;">
+        <span class="badge">إحالة مجانية • أولوية فحص</span>
+        <h4 style="color:var(--gold);margin-bottom:4px;">كارت ترشيح جار أو صديق</h4>
+        <p style="color:var(--text-gray);font-size:0.84rem;margin-bottom:10px;">
+          لو عميلك بعت الكارت لجاره أو زميله، يكتب كود الترشيح في الملاحظات وقت الحجز
+        </p>
+        <div class="estimate-box" style="margin-bottom:10px;">
+          <span>كود الترشيح: <strong id="neighborCodeValue">JAR-27-101</strong></span>
+          <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="applyNeighborCodeToNotes()">
+            استخدام الكود في الملاحظات
+          </button>
+        </div>
+        <div class="header-buttons">
+          <a id="neighborWaBtn" href="#" target="_blank" class="btn btn-gold">
+            <i class="fa-brands fa-whatsapp"></i> إرسال كارت الجار على واتساب
+          </a>
+          <button type="button" class="btn btn-outline" onclick="copyNeighborCard()">
+            <i class="fa-regular fa-copy"></i> نسخ نص الكارت
+          </button>
+        </div>
+      </div>
+
       <div id="discoveryToast" class="toast-msg"></div>
     </section>
 
@@ -412,19 +546,20 @@
       </div>
     </section>
 
-    <!-- الحجز الذكي -->
+    <!-- الحجز الذكي (أسعار مصرية + رسوم ثابتة خفيفة للضيوف) -->
     <section id="bookingPanel" class="panel-box">
       <h3>حجز ذكي ومعاينة القطع</h3>
-      <p>احسب التقدير المبدئي، أرفق صورة/فيديو للقطعة، وأرسل الطلب مباشرة على واتساب</p>
+      <p>أسعار مناسبة للمصريين — وطلبات الضيوف/الشقق الفندقية تشمل +60 ج رسوم Guest Care ثابتة</p>
 
       <div class="form-grid two-cols">
         <div class="field">
-          <label for="areaSelect">المنطقة</label>
+          <label for="areaSelect">المنطقة / المسار</label>
           <select id="areaSelect">
-            <option value="السيدة زينب">السيدة زينب (داخلي)</option>
-            <option value="الحلمية الجديدة">الحلمية الجديدة (داخلي)</option>
-            <option value="عابدين">عابدين (داخلي)</option>
-            <option value="وسط البلد">وسط البلد (داخلي)</option>
+            <option value="السيدة زينب">السيدة زينب (سعر محلي)</option>
+            <option value="الحلمية الجديدة">الحلمية الجديدة (سعر محلي)</option>
+            <option value="عابدين">عابدين (سعر محلي)</option>
+            <option value="وسط البلد">وسط البلد (سعر محلي)</option>
+            <option value="Guest / Hotel Care (وسط البلد - عابدين)">ضيوف / شقق فندقية (Guest Care +60 ج)</option>
             <option value="مناطق بعيدة - شريك عمولة">مناطق بعيدة (تحويل بالعمولة)</option>
           </select>
         </div>
@@ -441,12 +576,12 @@
 
       <div class="form-grid two-cols">
         <div class="field">
-          <label for="serviceSelect">الخدمة / القطعة</label>
-          <select id="serviceSelect" data-price="180">
-            <option value="بدلة كاملة" data-price="180">بدلة كاملة (تقديري 180 ج)</option>
-            <option value="فستان سهرة" data-price="250">فستان سهرة (تقديري 250 ج)</option>
-            <option value="معالجة بقع وبخار" data-price="120">معالجة بقع وبخار (تقديري 120 ج)</option>
-            <option value="مفروشات / بطانية" data-price="160">مفروشات / بطانية (تقديري 160 ج)</option>
+          <label for="serviceSelect">الخدمة / القطعة (أسعار المصريين)</label>
+          <select id="serviceSelect" data-price="130">
+            <option value="بدلة كاملة" data-price="130">بدلة كاملة (130 ج)</option>
+            <option value="فستان سهرة" data-price="190">فستان سهرة (190 ج)</option>
+            <option value="معالجة بقع وبخار" data-price="75">معالجة بقع وبخار (75 ج)</option>
+            <option value="مفروشات / بطانية" data-price="120">مفروشات / بطانية (120 ج)</option>
           </select>
         </div>
         <div class="field">
@@ -469,7 +604,7 @@
       <div id="mediaPreview" class="preview-box"></div>
 
       <div class="estimate-box">
-        <span>التقدير المبدئي: <strong id="estimateValue">180 جنيه</strong></span>
+        <span>التقدير المبدئي: <strong id="estimateValue">130 جنيه</strong></span>
         <span>كود الطلب: <strong id="orderCodeValue">MK-27-101</strong></span>
       </div>
 
@@ -479,25 +614,28 @@
       </div>
     </section>
 
-    <!-- دليل البقع -->
+    <!-- دليل البقع مع صور حية/مسارات -->
     <section class="panel-box">
       <h3>دليل البقع والأقمشة</h3>
-      <p>إرشادات سريعة قبل الاستلام مع ربط مباشر بمدام هدى</p>
+      <p>إرشادات سريعة قبل الاستلام مع معاينة بصرية (ضع صورك في media/stains/)</p>
       <div class="header-buttons" style="margin-bottom:12px;">
-        <button type="button" class="btn btn-outline" onclick="showStainTip('قهوة / شاي', 'لا تفرك البقعة؛ امسح برفق بقطعة قماش جافة وتجنب الماء الساخن.')">قهوة وشاي</button>
-        <button type="button" class="btn btn-outline" onclick="showStainTip('حبر / زيت', 'اتركها كما هي ولا تستخدم مزيلات منزلية قوية على الخامة.')">حبر وزيت</button>
-        <button type="button" class="btn btn-outline" onclick="showStainTip('حرير / سهرة', 'تحتاج فحصاً مسبقاً وتنظيفاً متخصصاً للحفاظ على التطريز.')">حرير وسهرة</button>
+        <button type="button" class="btn btn-outline" onclick="showStainTip('coffee', 'قهوة وشاي', 'لا تفرك البقعة؛ امسح برفق بقطعة قماش جافة وتجنب الماء الساخن.')">قهوة وشاي</button>
+        <button type="button" class="btn btn-outline" onclick="showStainTip('ink', 'حبر وزيت', 'اتركها كما هي ولا تستخدم مزيلات منزلية قوية على الخامة.')">حبر وزيت</button>
+        <button type="button" class="btn btn-outline" onclick="showStainTip('silk', 'حرير وسهرة', 'تحتاج فحصاً مسبقاً وتنظيفاً متخصصاً للحفاظ على التطريز.')">حرير وسهرة</button>
       </div>
-      <div class="estimate-box">
-        <span id="stainTipText">اختر نوع البقعة أو الخامة لعرض الإرشاد.</span>
-        <button type="button" class="btn btn-gold" onclick="selectPersonaForBooking('مدام هدى - الفحص والعناية')">اسأل مدام هدى</button>
+      <div class="stain-preview-card">
+        <img id="stainImg" src="media/stains/coffee.jpg" alt="معاينة بقعة" />
+        <div>
+          <div id="stainTipText" style="font-size:0.88rem;color:var(--text-white);margin-bottom:8px;">قهوة وشاي: لا تفرك البقعة؛ امسح برفق بقطعة قماش جافة وتجنب الماء الساخن.</div>
+          <button type="button" class="btn btn-gold" style="padding:6px 12px;font-size:0.82rem;" onclick="selectPersonaForBooking('مدام هدى - الفحص والعناية')">اسأل مدام هدى</button>
+        </div>
       </div>
     </section>
 
     <!-- الباقات -->
     <section class="panel-box">
       <h3>باقات شهرية وعائلية</h3>
-      <p>اختيارات عملية للعملاء المنتظمين في مناطق التغطية</p>
+      <p>اختيارات عملية بأسعار مناسبة للعملاء المنتظمين في مناطق التغطية</p>
       <div class="form-grid two-cols">
         <div class="character-card" style="text-align:center;">
           <span class="badge">أعمال</span>
@@ -521,7 +659,7 @@
       <div style="display:grid;gap:8px;margin-bottom:12px;font-size:0.88rem;color:var(--text-gray);">
         <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" /> تصوير القطعة قبل الاستلام وتوثيق البقع</label>
         <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" /> وضع القطعة في كيس الحماية وتأكيد العنوان</label>
-        <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" /> تسجيل مسار التحويل (داخلي / عمولة شريك)</label>
+        <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" /> تسجيل مسار التحويل (داخلي / Guest Care / عمولة شريك)</label>
       </div>
       <div class="header-buttons">
         <button type="button" class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة / حفظ</button>
@@ -529,8 +667,8 @@
       </div>
     </section>
 
-    <!-- مركز رفع وتجهيز الصور والفيديوهات -->
-    <section id="mediaStudioPanel" class="panel-box">
+    <!-- مركز رفع وتجهيز الصور والفيديوهات (مخفي افتراضياً لحين دخول الفريق) -->
+    <section id="mediaStudioPanel" class="panel-box" style="display:none;">
       <h3>مركز رفع وتجهيز الصور والفيديوهات</h3>
       <p>اختر صورة أو فيديو بنفس هوية البراند، عاين النتيجة، وولّد سطر الإضافة لـ site-config.json</p>
 
@@ -594,10 +732,10 @@
       <div id="routeStatus" class="toast-msg"></div>
     </section>
 
-    <!-- إدارة العمولات والتقرير اليومي -->
+    <!-- إدارة العمولات والتقرير اليومي (مخفي افتراضياً لحين دخول الفريق) -->
     <section id="opsPanel" class="panel-box" style="display:none;">
       <h3>إدارة العمولات والتقرير اليومي للفريق</h3>
-      <p>توجيه الطلبات البعيدة بالعمولة، حفظ التقارير محلياً، وتصدير CSV</p>
+      <p>توجيه الطلبات البعيدة والضيوف بالعمولة، حفظ التقارير محلياً، وتصدير CSV</p>
 
       <div class="form-grid two-cols">
         <div class="field">
@@ -613,6 +751,7 @@
           <label for="partnerSelect">المغسلة / مسار العمولة</label>
           <select id="partnerSelect">
             <option value="فرع المختار كلين (داخلي)" data-rate="0">فرع المختار كلين (0%)</option>
+            <option value="Guest Care - شقق فندقية" data-rate="15">Guest Care - شقق فندقية (15%)</option>
             <option value="مغسلة شريكة - مناطق بعيدة" data-rate="15">مغسلة شريكة (15%)</option>
             <option value="مغسلة متخصصة - مفروشات" data-rate="20">مغسلة متخصصة (20%)</option>
           </select>
@@ -686,6 +825,9 @@
 
   <script>
     (function () {
+      const TEAM_PIN = '2027';
+      const GUEST_FEE = 60;
+      let teamUnlocked = false;
       let waNumber = '201118072353';
       let mapDest = '35 Sekket Al Habbaneya, Cairo';
       let currentObjectUrl = null;
@@ -746,9 +888,14 @@
         document.getElementById('bookingPanel')?.scrollIntoView({ behavior: 'smooth' });
       };
 
-      window.showStainTip = function (title, tip) {
+      window.showStainTip = function (key, title, tip) {
         const el = document.getElementById('stainTipText');
+        const img = document.getElementById('stainImg');
         if (el) el.textContent = `${title}: ${tip}`;
+        if (img) {
+          img.src = `media/stains/${key}.jpg`;
+          img.alt = title;
+        }
       };
 
       function updateSmartBooking() {
@@ -756,14 +903,17 @@
         const persona = document.getElementById('personaSelect')?.value || '';
         const serviceEl = document.getElementById('serviceSelect');
         const service = serviceEl?.value || '';
-        const unitPrice = parseFloat(serviceEl?.selectedOptions[0]?.dataset.price || '120');
+        const unitPrice = parseFloat(serviceEl?.selectedOptions[0]?.dataset.price || '75');
         const qty = Math.max(1, parseInt(document.getElementById('qtyInput')?.value || '1', 10));
         const notes = (document.getElementById('notesInput')?.value || '').trim();
         const code = orderCodeEl?.textContent || 'MK-27-101';
-        const total = unitPrice * qty;
+        const isGuest = area.includes('Guest');
+        const total = (unitPrice * qty) + (isGuest ? GUEST_FEE : 0);
 
         const estEl = document.getElementById('estimateValue');
-        if (estEl) estEl.textContent = `${total} جنيه`;
+        if (estEl) {
+          estEl.textContent = isGuest ? `${total} جنيه (شامل Guest Care +${GUEST_FEE} ج)` : `${total} جنيه`;
+        }
 
         const lines = [
           `طلب جديد — المختار كلين (${code})`,
@@ -773,6 +923,9 @@
           `- التقدير: ${total} جنيه`
         ];
         if (notes) lines.push(`- ملاحظات: ${notes}`);
+        if (isGuest) {
+          lines.push('Guest Care: Express pickup, stain check & steam requested.');
+        }
 
         const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
         const waSmartBtn = document.getElementById('waSmartBtn');
@@ -809,19 +962,21 @@
         document.getElementById(id)?.addEventListener('change', updateSmartBooking);
       });
 
-      /* ====== البحث السريع والترشيح والإحالة ====== */
+      /* ====== البحث السريع والترشيح والإحالة وكارت الجار ====== */
       const catalog = [
-        { title: 'بدلة كاملة', tags: 'بدلة شغل رسمي دراي كلين بخار', action: () => selectServiceAndPersona('بدلة كاملة', 'أستاذ كريم - الحجز والباقات') },
-        { title: 'فستان سهرة', tags: 'فستان سهرة حرير تطريز عناية', action: () => selectServiceAndPersona('فستان سهرة', 'مدام هدى - الفحص والعناية') },
-        { title: 'معالجة بقع وبخار', tags: 'بقعة قهوة شاي حبر زيت بخار', action: () => selectServiceAndPersona('معالجة بقع وبخار', 'مدام هدى - الفحص والعناية') },
-        { title: 'مفروشات / بطانية', tags: 'بطانية لحاف مفروشات عائلي موسمي', action: () => selectServiceAndPersona('مفروشات / بطانية', 'أستاذ كريم - باقة المفروشات والبطاطين') },
+        { title: 'بدلة كاملة (130 ج)', tags: 'بدلة شغل رسمي دراي كلين بخار', action: () => selectServiceAndPersona('بدلة كاملة', 'أستاذ كريم - الحجز والباقات') },
+        { title: 'فستان سهرة (190 ج)', tags: 'فستان سهرة حرير تطريز عناية', action: () => selectServiceAndPersona('فستان سهرة', 'مدام هدى - الفحص والعناية') },
+        { title: 'معالجة بقع وبخار (75 ج)', tags: 'بقعة قهوة شاي حبر زيت بخار', action: () => selectServiceAndPersona('معالجة بقع وبخار', 'مدام هدى - الفحص والعناية') },
+        { title: 'مفروشات / بطانية (120 ج)', tags: 'بطانية لحاف مفروشات عائلي موسمي', action: () => selectServiceAndPersona('مفروشات / بطانية', 'أستاذ كريم - باقة المفروشات والبطاطين') },
+        { title: 'Guest Care (ضيوف +60 ج)', tags: 'سياحة ضيوف فندق شقة فندقية بخار سريع', action: () => { const a = document.getElementById('areaSelect'); if (a) { a.value = 'Guest / Hotel Care (وسط البلد - عابدين)'; a.dispatchEvent(new Event('change')); } document.getElementById('bookingPanel')?.scrollIntoView({ behavior: 'smooth' }); } },
         { title: 'تحويل بالعمولة لمغسلة شريكة', tags: 'بعيد عمولة شريك مناطق خارجية', action: () => { const a = document.getElementById('areaSelect'); if (a) { a.value = 'مناطق بعيدة - شريك عمولة'; a.dispatchEvent(new Event('change')); } document.getElementById('bookingPanel')?.scrollIntoView({ behavior: 'smooth' }); } }
       ];
 
       const recommendations = {
-        suit:   { text: 'نرشّح لك: بدلة كاملة + متابعة أستاذ كريم.', service: 'بدلة كاملة', persona: 'أستاذ كريم - الحجز والباقات', area: 'وسط البلد' },
-        stain:  { text: 'نرشّح لك: معالجة بقع وبخار + فحص مدام هدى.', service: 'معالجة بقع وبخار', persona: 'مدام هدى - الفحص والعناية', area: 'السيدة زينب' },
-        family: { text: 'نرشّح لك: مفروشات / بطانية مع استلام من الباب.', service: 'مفروشات / بطانية', persona: 'أستاذ كريم - باقة المفروشات والبطاطين', area: 'الحلمية الجديدة' },
+        suit:   { text: 'نرشّح لك: بدلة كاملة (130 ج) + متابعة أستاذ كريم.', service: 'بدلة كاملة', persona: 'أستاذ كريم - الحجز والباقات', area: 'وسط البلد' },
+        stain:  { text: 'نرشّح لك: معالجة بقع وبخار (75 ج) + فحص مدام هدى.', service: 'معالجة بقع وبخار', persona: 'مدام هدى - الفحص والعناية', area: 'السيدة زينب' },
+        family: { text: 'نرشّح لك: مفروشات / بطانية (120 ج) مع استلام من الباب.', service: 'مفروشات / بطانية', persona: 'أستاذ كريم - باقة المفروشات والبطاطين', area: 'الحلمية الجديدة' },
+        guest:  { text: 'نرشّح لك: Guest Care (+60 ج رسوم ثابتة) للضيوف والشقق الفندقية.', service: 'معالجة بقع وبخار', persona: 'كابتن طارق - الاستلام والتوصيل', area: 'Guest / Hotel Care (وسط البلد - عابدين)' },
         remote: { text: 'نرشّح لك: مسار الشريك بالعمولة مع توثيق الحالة.', service: 'معالجة بقع وبخار', persona: 'أستاذ كريم - الحجز والباقات', area: 'مناطق بعيدة - شريك عمولة' }
       };
 
@@ -842,7 +997,7 @@
         if (!q) { resultsBox.innerHTML = ''; return; }
         const matches = catalog.filter(item => (item.title + ' ' + item.tags).toLowerCase().includes(q));
         if (!matches.length) {
-          resultsBox.innerHTML = '<div class="archive-item">مفيش نتيجة مطابقة — جرّب "بدلة"، "قهوة"، "سهرة"، أو "بطانية".</div>';
+          resultsBox.innerHTML = '<div class="archive-item">مفيش نتيجة مطابقة — جرّب "بدلة"، "قهوة"، "سهرة"، "بطانية"، أو "ضيوف".</div>';
           return;
         }
         resultsBox.innerHTML = matches.map((m, i) => `
@@ -877,9 +1032,9 @@
       needSelect?.addEventListener('change', syncRecommendation);
       syncRecommendation();
 
+      const pageUrl = window.location.href;
       const refWa = document.getElementById('referralWaBtn');
-      const shareUrl = window.location.href;
-      const shareMsg = `برشّحلك المختار كلين للدراي كلين والبخار واستلام من الباب (السيدة زينب، الحلمية، عابدين، وسط البلد): ${shareUrl}`;
+      const shareMsg = `برشّحلك المختار كلين للدراي كلين والبخار واستلام من الباب (السيدة زينب، الحلمية، عابدين، وسط البلد): ${pageUrl}`;
       if (refWa) refWa.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
       window.copyReferralLink = function () {
@@ -887,6 +1042,40 @@
         navigator.clipboard?.writeText(shareMsg).then(() => {
           if (toast) toast.textContent = 'تم نسخ رسالة الترشيح والرابط.';
         });
+      };
+
+      const neighborCodeEl = document.getElementById('neighborCodeValue');
+      const neighborCode = `JAR-27-${Math.floor(100 + Math.random() * 900)}`;
+      if (neighborCodeEl) neighborCodeEl.textContent = neighborCode;
+
+      const neighborText = [
+        `كارت ترشيح — المختار كلين`,
+        `ترشيح خاص من جار/صديق (كود: ${neighborCode})`,
+        `التغطية: السيدة زينب، الحلمية الجديدة، عابدين، وسط البلد`,
+        `اكتب الكود في الملاحظات وقت الحجز لأولوية الفحص والتسليم: ${pageUrl}`
+      ].join('\n');
+
+      const neighborWaBtn = document.getElementById('neighborWaBtn');
+      if (neighborWaBtn) neighborWaBtn.href = `https://wa.me/?text=${encodeURIComponent(neighborText)}`;
+
+      window.copyNeighborCard = function () {
+        const toast = document.getElementById('discoveryToast');
+        navigator.clipboard?.writeText(neighborText).then(() => {
+          if (toast) toast.textContent = 'تم نسخ كارت الجار/الصديق.';
+        });
+      };
+
+      window.applyNeighborCodeToNotes = function () {
+        const notes = document.getElementById('notesInput');
+        const toast = document.getElementById('discoveryToast');
+        if (!notes) return;
+        const tag = `ترشيح جار (${neighborCode})`;
+        if (!notes.value.includes(tag)) {
+          notes.value = notes.value ? `${notes.value} — ${tag}` : tag;
+          notes.dispatchEvent(new Event('input'));
+        }
+        if (toast) toast.textContent = `تمت إضافة ${tag} إلى ملاحظات الحجز.`;
+        document.getElementById('bookingPanel')?.scrollIntoView({ behavior: 'smooth' });
       };
 
       /* ====== مركز رفع وتجهيز الصور والفيديوهات ====== */
@@ -1001,12 +1190,25 @@
         );
       };
 
-      /* ====== إدارة العمولات والتقارير ====== */
+      /* ====== بوابة الفريق المغلقة + إدارة العمولات والتقارير ====== */
       window.toggleOpsPanel = function () {
-        const panel = document.getElementById('opsPanel');
-        if (!panel) return;
-        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-        if (panel.style.display === 'block') panel.scrollIntoView({ behavior: 'smooth' });
+        const ops = document.getElementById('opsPanel');
+        const studio = document.getElementById('mediaStudioPanel');
+        if (!ops) return;
+
+        if (!teamUnlocked) {
+          const pin = window.prompt('أدخل رمز دخول فريق المختار كلين:');
+          if (pin !== TEAM_PIN) {
+            if (pin !== null) alert('رمز الدخول غير صحيح.');
+            return;
+          }
+          teamUnlocked = true;
+        }
+
+        const nextState = ops.style.display === 'none' ? 'block' : 'none';
+        ops.style.display = nextState;
+        if (studio) studio.style.display = nextState;
+        if (nextState === 'block') ops.scrollIntoView({ behavior: 'smooth' });
       };
 
       function buildDailyReport() {
