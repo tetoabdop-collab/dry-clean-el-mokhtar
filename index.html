@@ -4,6 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المختار كلين | دراي كلين وتنظيف</title>
+    <meta name="description" content="المختار كلين - دراي كلين وتنظيف واستلام وتوصيل في السيدة زينب، الحلمية الجديدة، عابدين، ووسط البلد.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tetoabdop-collab.github.io/dry-clean-el-mokhtar/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="المختار كلين | دراي كلين وتنظيف">
+    <meta property="og:description" content="أربع شخصيات لخدمتك مع استلام وتسليم من الباب.">
+    <meta property="og:url" content="https://tetoabdop-collab.github.io/dry-clean-el-mokhtar/">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DryCleaningOrLaundry",
+      "name": "المختار كلين",
+      "telephone": "+201118072353",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "35 سكة الحبانية، أحمد ماهر",
+        "addressLocality": "القاهرة",
+        "addressCountry": "EG"
+      },
+      "areaServed": [
+        "السيدة زينب",
+        "الحلمية الجديدة",
+        "عابدين",
+        "وسط البلد"
+      ],
+      "url": "https://tetoabdop-collab.github.io/dry-clean-el-mokhtar/"
+    }
+    </script>
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
@@ -317,7 +348,7 @@
             font-size: 0.92rem;
         }
 
-        /* ====== تواصل معنا وتابعنا ====== */
+        /* ====== تواصل معنا وتابعنا + المعاينة ====== */
         .social-box {
             background: linear-gradient(180deg, #1f1b13 0%, #141414 100%);
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -335,7 +366,23 @@
         .social-box > p {
             color: var(--text-gray);
             font-size: 0.92rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
             margin-bottom: 26px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .upload-box input[type="file"] {
+            color: var(--gold-light);
+            margin-bottom: 14px;
+            max-width: 100%;
+        }
+
+        #mediaPreview {
+            margin-bottom: 14px;
         }
 
         .social-grid {
@@ -529,8 +576,20 @@
             </div>
         </div>
 
-        <!-- قسم التواصل -->
+        <!-- قسم التواصل والمعاينة -->
         <div class="social-box">
+            <div class="upload-box">
+                <h3>معاينة سريعة قبل الحجز</h3>
+                <p>اختار صورة أو فيديو للقطعة للمعاينة ثم أرسل التفاصيل على واتساب</p>
+
+                <input type="file" id="mediaInput" accept="image/*,video/*">
+                <div id="mediaPreview"></div>
+
+                <a id="waMediaBtn" href="https://wa.me/201118072353?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D9%84%D8%A8%20%D9%88%D9%85%D8%B9%D8%A7%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9/%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%84%D9%82%D8%B7%D8%B9%D8%A9" target="_blank" class="btn btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> إرسال طلب الحجز عبر واتساب
+                </a>
+            </div>
+
             <h3>تواصل معنا وتابعنا</h3>
             <p>كل وسائل التواصل في مكان واحد</p>
 
@@ -679,6 +738,27 @@
                 }
             });
         }
+
+        /* ====== معاينة صورة/فيديو قبل إرسال طلب واتساب ====== */
+        const mediaInput = document.getElementById('mediaInput');
+        const mediaPreview = document.getElementById('mediaPreview');
+        const waMediaBtn = document.getElementById('waMediaBtn');
+
+        mediaInput?.addEventListener('change', () => {
+            const file = mediaInput.files?.[0];
+            mediaPreview.innerHTML = '';
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            if (file.type.startsWith('video/')) {
+                mediaPreview.innerHTML = `<video src="${url}" controls style="max-width:100%;max-height:240px;border-radius:12px;border:1px solid var(--gold);"></video>`;
+            } else {
+                mediaPreview.innerHTML = `<img src="${url}" alt="معاينة" style="max-width:100%;max-height:240px;border-radius:12px;border:1px solid var(--gold);">`;
+            }
+
+            const msg = encodeURIComponent(`مرحباً المختار كلين، عايز أحجز طلب بخصوص: ${file.name} (سأرفق الصورة/الفيديو في المحادثة).`);
+            waMediaBtn.href = `https://wa.me/201118072353?text=${msg}`;
+        });
     </script>
 
 </body>
