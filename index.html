@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المختار كلين | دراي كلين، بخار، استلام وتسليم وعناية الضيوف</title>
-  <meta name="description" content="المختار كلين لخدمات الدراي كلين وإزالة البقع والبخار والاستلام والتوصيل وعناية ملابس الضيوف في السيدة زينب، الحلمية الجديدة، عابدين، ووسط البلد." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <style>
     :root {
       --bg-dark: #090c10;
@@ -24,7 +22,6 @@
       --border-gold: rgba(212, 175, 55, 0.36);
       --border-sky: rgba(125, 211, 252, 0.35);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -34,125 +31,93 @@
       line-height: 1.65;
       padding-bottom: 84px;
     }
-
     .container { max-width: 980px; margin: 0 auto; padding: 20px 14px 40px; }
-
     header {
       background: linear-gradient(145deg, #102230, #0b0f14);
       border: 1.5px solid var(--border-sky);
       border-radius: 22px;
-      padding: 26px 18px;
+      padding: 24px 16px;
       text-align: center;
       margin-bottom: 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
-
-    .badge {
-      display: inline-block;
-      background: rgba(91, 192, 222, 0.14);
-      color: var(--sky-light);
-      border: 1px solid var(--border-sky);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    h1 { color: var(--gold-light); font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
-    .address { color: var(--text-gray); font-size: 0.92rem; margin-bottom: 16px; }
-
-    .header-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-
+    h1 { color: var(--gold-light); font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+    .address { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 14px; }
+    .header-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 12px; font-family: inherit;
-      font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer;
-      border: 1px solid transparent; transition: transform 0.18s, opacity 0.18s, background 0.18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px; border-radius: 12px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
     }
-    .btn:active { transform: scale(0.97); }
     .btn-gold { background: linear-gradient(45deg, var(--gold), var(--gold-light)); color: #090c10; }
     .btn-sky { background: linear-gradient(45deg, var(--sky), var(--sky-light)); color: #06131a; }
     .btn-outline { background: #0d131a; color: var(--sky-light); border-color: var(--border-sky); }
-    .btn-outline:hover { background: rgba(91, 192, 222, 0.14); }
-
     .panel-box {
       background: var(--panel-bg); border: 1px solid var(--border-gold);
-      border-radius: 18px; padding: 18px 16px; margin-bottom: 16px;
+      border-radius: 18px; padding: 16px; margin-bottom: 16px;
     }
-    .panel-box h3 { color: var(--gold-light); font-size: 1.2rem; margin-bottom: 4px; }
-    .panel-box > p { color: var(--text-gray); font-size: 0.88rem; margin-bottom: 14px; }
-
-    .garment-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
+    .panel-box h3 { color: var(--gold-light); font-size: 1.15rem; margin-bottom: 4px; }
+    .panel-box > p { color: var(--text-gray); font-size: 0.86rem; margin-bottom: 12px; }
+    .garment-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .garment-chip {
       background: var(--card-bg); border: 1px solid var(--border-sky);
       border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
     }
-    .garment-chip:hover { border-color: var(--gold); }
-    .garment-chip strong { display: block; font-size: 0.86rem; color: var(--text-white); }
+    .garment-chip strong { display: block; font-size: 0.86rem; }
     .garment-chip span { font-size: 0.78rem; color: var(--sky-light); font-weight: 700; }
-
-    .characters-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px; margin-bottom: 16px;
-    }
+    .characters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .character-card {
       background: var(--card-bg); border: 1px solid var(--border-gold);
-      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .character-img-wrapper {
-      width: 82px; height: 82px; border-radius: 50%; overflow: hidden;
+      width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
       border: 2px solid var(--sky); margin: 0 auto; background: #0b1218;
       display: flex; align-items: center; justify-content: center;
     }
-    .character-img-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .character-name { text-align: center; color: var(--gold-light); font-weight: 800; font-size: 1rem; }
-    .character-role { text-align: center; color: var(--sky-light); font-size: 0.82rem; }
-    .character-quote { font-size: 0.83rem; color: var(--text-white); text-align: center; min-height: 44px; }
+    .character-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    .character-name { text-align: center; color: var(--gold-light); font-weight: 800; }
+    .character-role { text-align: center; color: var(--sky-light); font-size: 0.8rem; }
     .hunter-status {
       font-size: 0.78rem; color: var(--sky-light); background: #0b131b;
       border: 1px dashed var(--border-sky); border-radius: 10px; padding: 7px 9px; text-align: center;
     }
-
+    .persona-bubble {
+      margin-top: 2px;
+      background: #0b131b;
+      border: 1px solid var(--border-sky);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      color: var(--text-white);
+      line-height: 1.55;
+      display: none;
+    }
+    .persona-bubble.show { display: block; }
     .lead-list { display: grid; gap: 8px; margin-top: 10px; }
     .lead-item {
       background: #0b1117; border: 1px solid rgba(125, 211, 252, 0.25);
       border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap;
       align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem;
     }
-
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
     .form-grid.two-cols { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-
-    .field label { display: block; font-size: 0.85rem; color: var(--sky-light); margin-bottom: 5px; font-weight: 700; }
+    .field label { display: block; font-size: 0.84rem; color: var(--sky-light); margin-bottom: 5px; font-weight: 700; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 10px 12px; border-radius: 12px;
       border: 1px solid var(--border-sky); background: #0a0f14;
       color: var(--text-white); font-family: inherit; font-size: 0.9rem;
     }
-    .field textarea { min-height: 76px; resize: vertical; }
-
     .estimate-box {
       background: #0b1117; border: 1px dashed var(--border-sky); border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px;
     }
-    .estimate-box strong { color: var(--gold-light); font-size: 1.02rem; }
-
-    .preview-box { margin-bottom: 12px; text-align: center; }
-    .preview-box img, .preview-box video {
-      max-width: 100%; max-height: 220px; border-radius: 12px; border: 1px solid var(--border-sky);
-    }
-
-    .toast-msg { margin-top: 10px; font-size: 0.86rem; color: var(--sky-light); min-height: 20px; }
-
+    .estimate-box strong { color: var(--gold-light); }
+    .toast-msg { margin-top: 8px; font-size: 0.85rem; color: var(--sky-light); min-height: 20px; }
     .sticky-mobile-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(10, 15, 20, 0.95); backdrop-filter: blur(10px); border-top: 1.5px solid var(--border-sky);
+      padding: 10px 12px; background: rgba(10, 15, 20, 0.95); border-top: 1.5px solid var(--border-sky);
     }
     .sticky-mobile-bar a {
       text-decoration: none; border-radius: 12px; padding: 9px 6px; font-size: 0.82rem; font-weight: 700;
@@ -160,132 +125,92 @@
     }
     .sticky-wa { background: linear-gradient(45deg, var(--gold), var(--gold-light)); color: #090c10; }
     .sticky-call, .sticky-book { background: #111922; color: var(--sky-light); border: 1px solid var(--border-sky); }
-
-    @media (min-width: 768px) {
-      .sticky-mobile-bar { display: none; }
-      body { padding-bottom: 24px; }
-    }
+    @media (min-width: 768px) { .sticky-mobile-bar { display: none; } body { padding-bottom: 24px; } }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="badge">استلام وتسليم من الباب • السيدة زينب • الحلمية • عابدين • وسط البلد • Guest Care</span>
       <h1>المختار كلين</h1>
       <p class="address">35 سكة الحبانية، أحمد ماهر — هاتف: 01118072353</p>
       <div class="header-buttons">
-        <a id="headerWaBtn" href="https://wa.me/201118072353" target="_blank" class="btn btn-gold">
-          <i class="fa-brands fa-whatsapp"></i> احجز على واتساب
-        </a>
-        <a href="tel:01118072353" class="btn btn-outline"><i class="fa-solid fa-phone"></i> اتصال مباشر</a>
+        <a id="headerWaBtn" href="https://wa.me/201118072353" target="_blank" class="btn btn-gold"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+        <a href="tel:01118072353" class="btn btn-outline"><i class="fa-solid fa-phone"></i> اتصال</a>
         <a href="#bookingPanel" class="btn btn-outline"><i class="fa-solid fa-calculator"></i> حاسبة الحجز</a>
-        <button type="button" class="btn btn-sky" onclick="toggleOpsPanel()">
-          <i class="fa-solid fa-cloud-arrow-up"></i> بوابة الفريق والرفع
-        </button>
+        <button type="button" class="btn btn-sky" onclick="toggleOpsPanel()"><i class="fa-solid fa-cloud-arrow-up"></i> بوابة الفريق</button>
       </div>
     </header>
 
-    <!-- أشكال الملابس (SVG مدمج) -->
-    <section class="garment-strip" aria-label="أشكال الملابس">
-      <div class="garment-chip" onclick="quickPickService('بدلة كاملة')">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <path d="M12 6L18 11L24 6L30 11L27 20L24 18V31H12V18L9 20L6 11L12 6Z" stroke="#9be7ff" stroke-width="2" fill="#132938"/>
-          <path d="M18 11V24" stroke="#f0d675" stroke-width="2"/>
-        </svg>
-        <div><strong>بدلة كاملة</strong><span>130 ج</span></div>
-      </div>
-      <div class="garment-chip" onclick="quickPickService('فستان سهرة')">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <path d="M14 6H22L20 13L29 31H7L16 13L14 6Z" stroke="#f0d675" stroke-width="2" fill="#1d222b"/>
-        </svg>
-        <div><strong>فستان سهرة</strong><span>190 ج</span></div>
-      </div>
-      <div class="garment-chip" onclick="quickPickService('معالجة بقع وبخار')">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <path d="M12 25C12 21 15 19 18 16C21 19 24 21 24 25C24 28.3 21.3 31 18 31C14.7 31 12 28.3 12 25Z" stroke="#9be7ff" stroke-width="2" fill="#0f2d3d"/>
-          <path d="M12 8C12 6 14 5 14 3M22 9C22 7 24 6 24 4" stroke="#f0d675" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <div><strong>بقع وبخار</strong><span>75 ج</span></div>
-      </div>
-      <div class="garment-chip" onclick="quickPickService('مفروشات / بطانية')">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <rect x="6" y="8" width="24" height="20" rx="4" stroke="#9be7ff" stroke-width="2" fill="#122430"/>
-          <path d="M6 14H30" stroke="#f0d675" stroke-width="2"/>
-        </svg>
-        <div><strong>مفروشات / بطانية</strong><span>120 ج</span></div>
-      </div>
+    <section class="garment-strip">
+      <div class="garment-chip" onclick="quickPickService('بدلة كاملة')"><div><strong>بدلة كاملة</strong><span>130 ج</span></div></div>
+      <div class="garment-chip" onclick="quickPickService('فستان سهرة')"><div><strong>فستان سهرة</strong><span>190 ج</span></div></div>
+      <div class="garment-chip" onclick="quickPickService('معالجة بقع وبخار')"><div><strong>بقع وبخار</strong><span>75 ج</span></div></div>
+      <div class="garment-chip" onclick="quickPickService('مفروشات / بطانية')"><div><strong>مفروشات / بطانية</strong><span>120 ج</span></div></div>
     </section>
 
-    <!-- الشخصيات الأربع + رادار بحث مستمر عن شغل -->
-    <section class="characters-grid" id="charactersGrid">
+    <section class="characters-grid">
       <div class="character-card" data-key="mokhtar">
         <div class="character-img-wrapper"></div>
         <div class="character-name">عم مختار</div>
-        <div class="character-role">الإدارة والشراكات والعمولات</div>
-        <div class="character-quote">أتابع شراكات المغاسل وشركات الملابس في وسط البلد وعابدين.</div>
-        <div class="hunter-status" data-hunter-status="mokhtar">رادار الشراكات: جاهز</div>
+        <div class="character-role">الإدارة والشراكات</div>
+        <div class="hunter-status" data-hunter-status="mokhtar">جاهز</div>
+        <div class="persona-bubble" data-bubble="mokhtar"></div>
         <div class="header-buttons">
-          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('mokhtar')"><i class="fa-solid fa-volume-high"></i> صوت</button>
-          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('mokhtar')"><i class="fa-solid fa-radar"></i> صيد فرصة</button>
+          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('mokhtar')">كلمة</button>
+          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('mokhtar')">صيد فرصة</button>
         </div>
       </div>
-
       <div class="character-card" data-key="karim">
         <div class="character-img-wrapper"></div>
         <div class="character-name">أستاذ كريم</div>
-        <div class="character-role">الحجز والباقات والتحويل</div>
-        <div class="character-quote">أبحث عن عملاء شركات وباقات شهرية في الحلمية والسيدة زينب.</div>
-        <div class="hunter-status" data-hunter-status="karim">رادار الباقات: جاهز</div>
+        <div class="character-role">الحجز والباقات</div>
+        <div class="hunter-status" data-hunter-status="karim">جاهز</div>
+        <div class="persona-bubble" data-bubble="karim"></div>
         <div class="header-buttons">
-          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('karim')"><i class="fa-solid fa-volume-high"></i> صوت</button>
-          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('karim')"><i class="fa-solid fa-radar"></i> صيد فرصة</button>
+          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('karim')">كلمة</button>
+          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('karim')">صيد فرصة</button>
         </div>
       </div>
-
       <div class="character-card" data-key="tarek">
         <div class="character-img-wrapper"></div>
         <div class="character-name">كابتن طارق</div>
-        <div class="character-role">الاستلام والضيوف (Guest Care)</div>
-        <div class="character-quote">أرصد الشقق الفندقية والمضيفين لطلبات البخار والاستلام السريع.</div>
-        <div class="hunter-status" data-hunter-status="tarek">رادار الضيوف: جاهز</div>
+        <div class="character-role">الاستلام والضيوف</div>
+        <div class="hunter-status" data-hunter-status="tarek">جاهز</div>
+        <div class="persona-bubble" data-bubble="tarek"></div>
         <div class="header-buttons">
-          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('tarek')"><i class="fa-solid fa-volume-high"></i> صوت</button>
-          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('tarek')"><i class="fa-solid fa-radar"></i> صيد فرصة</button>
+          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('tarek')">كلمة</button>
+          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('tarek')">صيد فرصة</button>
         </div>
       </div>
-
       <div class="character-card" data-key="hoda">
         <div class="character-img-wrapper"></div>
         <div class="character-name">مدام هدى</div>
-        <div class="character-role">الفحص والبقع والأتيليهات</div>
-        <div class="character-quote">أستهدف فساتين السهرة والأتيليهات والبطاطين الموسمية.</div>
-        <div class="hunter-status" data-hunter-status="hoda">رادار الأقمشة: جاهز</div>
+        <div class="character-role">الفحص والبقع</div>
+        <div class="hunter-status" data-hunter-status="hoda">جاهز</div>
+        <div class="persona-bubble" data-bubble="hoda"></div>
         <div class="header-buttons">
-          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('hoda')"><i class="fa-solid fa-volume-high"></i> صوت</button>
-          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('hoda')"><i class="fa-solid fa-radar"></i> صيد فرصة</button>
+          <button type="button" class="btn btn-outline" onclick="playPersonaAudio('hoda')">كلمة</button>
+          <button type="button" class="btn btn-sky" onclick="runPersonaLeadScan('hoda')">صيد فرصة</button>
         </div>
       </div>
     </section>
 
-    <!-- صندوق الفرص المستمرة -->
-    <section id="leadRadarPanel" class="panel-box">
+    <section class="panel-box">
       <h3>رادار الفرص المستمر للفريق</h3>
-      <p>كل شخصية بتولّد هدف تواصل ورسالة واتساب جاهزة حسب تخصصها ومنطقتها</p>
-      <div class="header-buttons" style="margin-bottom:10px;">
+      <p>كل شخصية بتجهز هدف تواصل ورسالة واتساب فورية</p>
+      <div class="header-buttons">
         <button type="button" class="btn btn-gold" onclick="scanAllPersonasNow()"><i class="fa-solid fa-rotate"></i> فحص كل الشخصيات الآن</button>
-        <button type="button" class="btn btn-outline" id="toggleAutoRadarBtn" onclick="toggleAutoRadar()"><i class="fa-solid fa-pause"></i> إيقاف التلقائي</button>
+        <button type="button" class="btn btn-outline" id="toggleAutoRadarBtn" onclick="toggleAutoRadar()">إيقاف التلقائي</button>
       </div>
       <div id="leadsFeed" class="lead-list"></div>
     </section>
 
-    <!-- ترشيحات دائمة للعملاء البعيدة (تسويق بالعمولة) -->
-    <section id="affiliateRadarPanel" class="panel-box">
-      <h3>ترشيحات دائمة للمناطق البعيدة (تسويق بالعمولة)</h3>
-      <p>حوّل طلبات المناطق خارج نطاقك الأساسي إلى شركاء معتمدين مع تتبع كود عمولة ثابت لكل إحالة</p>
-
+    <section class="panel-box">
+      <h3>ترشيحات دائمة للمناطق البعيدة (عمولة)</h3>
+      <p>تحويل إحالات المناطق البعيدة مع حساب العمولة التقديرية</p>
       <div class="form-grid two-cols">
         <div class="field">
-          <label for="affZoneSelect">اختر المنطقة البعيدة</label>
+          <label for="affZoneSelect">المنطقة</label>
           <select id="affZoneSelect" onchange="renderAffiliateRecommendations()">
             <option value="all">كل المناطق البعيدة</option>
             <option value="المعادي والمنيل">المعادي والمنيل</option>
@@ -296,103 +221,308 @@
           </select>
         </div>
         <div class="field">
-          <label for="affCommissionRate">نسبة العمولة المستهدفة (%)</label>
+          <label for="affCommissionRate">نسبة العمولة</label>
           <select id="affCommissionRate" onchange="renderAffiliateRecommendations()">
-            <option value="15">15% عمولة إحالة</option>
-            <option value="20" selected>20% عمولة إحالة</option>
-            <option value="25">25% عمولة شريك دائم</option>
+            <option value="15">15%</option>
+            <option value="20" selected>20%</option>
+            <option value="25">25%</option>
           </select>
         </div>
       </div>
-
       <div id="affiliateFeed" class="lead-list"></div>
     </section>
 
-    <!-- الحجز الذكي -->
     <section id="bookingPanel" class="panel-box">
       <h3>حجز ذكي ومعاينة القطع</h3>
-      <p>أسعار مناسبة للمصريين — وطلبات الضيوف/الشقق الفندقية تشمل +60 ج رسوم Guest Care ثابتة</p>
-
+      <p>طلبات الضيوف / الشقق الفندقية تشمل +60 ج رسوم Guest Care ثابتة</p>
       <div class="form-grid two-cols">
         <div class="field">
-          <label for="areaSelect">المنطقة / المسار</label>
-          <select id="areaSelect">
-            <option value="السيدة زينب">السيدة زينب (سعر محلي)</option>
-            <option value="الحلمية الجديدة">الحلمية الجديدة (سعر محلي)</option>
-            <option value="عابدين">عابدين (سعر محلي)</option>
-            <option value="وسط البلد">وسط البلد (سعر محلي)</option>
-            <option value="Guest / Hotel Care (وسط البلد - عابدين)">ضيوف / شقق فندقية (Guest Care +60 ج)</option>
-            <option value="مناطق بعيدة - شريك عمولة">مناطق بعيدة (تحويل بالعمولة)</option>
+          <label for="areaSelect">المنطقة</label>
+          <select id="areaSelect" onchange="updateBooking()">
+            <option value="السيدة زينب">السيدة زينب</option>
+            <option value="الحلمية الجديدة">الحلمية الجديدة</option>
+            <option value="عابدين">عابدين</option>
+            <option value="وسط البلد">وسط البلد</option>
+            <option value="Guest / Hotel Care">ضيوف / شقق فندقية (+60 ج)</option>
+            <option value="مناطق بعيدة - شريك عمولة">مناطق بعيدة (عمولة)</option>
           </select>
         </div>
         <div class="field">
-          <label for="personaSelect">المسؤول الموجه له</label>
-          <select id="personaSelect">
-            <option value="أستاذ كريم - الحجز والباقات">أستاذ كريم - الحجز والباقات</option>
-            <option value="مدام هدى - الفحص والعناية">مدام هدى - الفحص والعناية</option>
-            <option value="كابتن طارق - الاستلام والتوصيل">كابتن طارق - الاستلام والتوصيل</option>
-            <option value="عم مختار - الإدارة والجودة">عم مختار - الإدارة والجودة</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-grid two-cols">
-        <div class="field">
-          <label for="serviceSelect">الخدمة / القطعة</label>
-          <select id="serviceSelect">
+          <label for="serviceSelect">الخدمة</label>
+          <select id="serviceSelect" onchange="updateBooking()">
             <option value="بدلة كاملة" data-price="130">بدلة كاملة (130 ج)</option>
             <option value="فستان سهرة" data-price="190">فستان سهرة (190 ج)</option>
             <option value="معالجة بقع وبخار" data-price="75">معالجة بقع وبخار (75 ج)</option>
             <option value="مفروشات / بطانية" data-price="120">مفروشات / بطانية (120 ج)</option>
           </select>
         </div>
-        <div class="field">
-          <label for="qtyInput">عدد القطع</label>
-          <input type="number" id="qtyInput" min="1" value="1" />
-        </div>
       </div>
-
       <div class="form-grid two-cols">
-        <div class="field">
-          <label for="mediaInput">معاينة صورة أو فيديو للقطعة (اختياري)</label>
-          <input type="file" id="mediaInput" accept="image/*,video/*" />
-        </div>
-        <div class="field">
-          <label for="notesInput">ملاحظات خاصة (اختياري)</label>
-          <textarea id="notesInput" maxlength="240" placeholder="مثال: بقعة قهوة، أو ميعاد استلام بعد 6 مساءً..."></textarea>
-        </div>
+        <div class="field"><label for="qtyInput">العدد</label><input type="number" id="qtyInput" min="1" value="1" oninput="updateBooking()" /></div>
+        <div class="field"><label for="notesInput">ملاحظات</label><input type="text" id="notesInput" placeholder="بقعة أو ميعاد..." oninput="updateBooking()" /></div>
       </div>
-
-      <div id="mediaPreview" class="preview-box"></div>
-
       <div class="estimate-box">
-        <span>التقدير المبدئي: <strong id="estimateValue">130 جنيه</strong></span>
-        <span>كود الطلب: <strong id="orderCodeValue">MK-27-101</strong></span>
+        <span>التقدير: <strong id="estimateValue">130 جنيه</strong></span>
+        <span>كود: <strong id="orderCodeValue">MK-27-101</strong></span>
       </div>
-
       <div class="header-buttons">
-        <a id="waSmartBtn" href="#" target="_blank" class="btn btn-gold"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب لواتساب</a>
-        <button type="button" class="btn btn-outline" onclick="resetBookingForm()"><i class="fa-solid fa-rotate-left"></i> إعادة ضبط</button>
+        <a id="waSmartBtn" href="#" target="_blank" class="btn btn-gold"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب</a>
+        <button type="button" class="btn btn-outline" onclick="resetBookingForm()">إعادة ضبط</button>
       </div>
     </section>
 
-    <!-- بوابة الفريق: رفع مباشر للصور على GitHub API -->
     <section id="githubUploadPanel" class="panel-box" style="display:none;">
-      <h3>رفع مباشر للصور على GitHub (للفريق فقط)</h3>
-      <p>يرفع الصورة مباشرة إلى المستودع ويعمل Commit تلقائي بدون نسخ يدوي. استخدم Fine-grained Token بصلاحية Contents: Read &amp; Write.</p>
-
+      <h3>رفع مباشر للصور على GitHub</h3>
       <div class="form-grid two-cols">
+        <div class="field"><label for="ghRepo">المستودع</label><input type="text" id="ghRepo" value="tetoabdop-collab/dry-clean-el-mokhtar" /></div>
+        <div class="field"><label for="ghBranch">الفرع</label><input type="text" id="ghBranch" value="main" /></div>
+      </div>
+      <div class="form-grid two-cols">
+        <div class="field"><label for="ghToken">Token</label><input type="password" id="ghToken" placeholder="github_pat_..." /></div>
         <div class="field">
-          <label for="ghRepo">المستودع (owner/repo)</label>
-     id="ghRepo" value="tetoabdop-collab/dry-clean-el-mokhtar" />
-        </div>
-        <div class="field">
-          <label for="ghBranch">الفرع (Branch)</label>
-          <input type="text" id="تاة" value="main" />
+          <label for="ghTarget">المسار</label>
+          <select id="ghTarget">
+            <option value="media/characters/mokhtar.jpg">mokhtar.jpg</option>
+            <option value="media/characters/karim.jpg">karim.jpg</option>
+            <option value="media/characters/tarek.jpg">tarek.jpg</option>
+            <option value="media/characters/hoda.jpg">hoda.jpg</option>
+          </select>
         </div>
       </div>
+      <div class="field"><label for="ghFile">صورة</label><input type="file" id="ghFile" accept="image/*" /></div>
+      <div class="header-buttons" style="margin-top:10px;">
+        <button type="button" class="btn btn-sky" onclick="uploadImageToGitHub()">رفع الآن</button>
+        <button type="button" class="btn btn-outline" onclick="clearSavedToken()">مسح التوكن</button>
+      </div>
+      <div id="ghUploadToast" class="toast-msg"></div>
+    </section>
+  </div>
 
-      <div class="form-grid two-cols">
-        <div class="field">
-          <label for="ghToken">GitHub Token (يُحفظ محلياً على جهازك فقط)</label>
-          <input type="password
+  <nav class="sticky-mobile-bar">
+    <a id="stickyWaBtn" href="https://wa.me/201118072353" target="_blank" class="sticky-wa">واتساب</a>
+    <a href="tel:01118072353" class="sticky-call">اتصال</a>
+    <a href="#bookingPanel" class="sticky-book">احجز</a>
+  </nav>
+
+  <script>
+    const WA = '201118072353';
+    const GUEST_FEE = 60;
+    const TEAM_PIN = '2027';
+    let teamUnlocked = false;
+    let autoTimer = null;
+    let autoEnabled = true;
+    const leads = [];
+
+    const PERSONAS = {
+      mokhtar: { name: 'عم مختار', role: 'الإدارة والشراكات', leads: ['شراكة مغسلة في عابدين (15%)', 'تعاقد مكتب محاماة في وسط البلد'] },
+      karim: { name: 'أستاذ كريم', role: 'الحجز والباقات', leads: ['متابعة عملاء السيدة زينب (JAR-27)', 'باقة شهرية في الحلمية الجديدة'] },
+      tarek: { name: 'كابتن طارق', role: 'الاستلام والضيوف', leads: ['مضيفي Airbnb شقق فندقية (+60 ج)', 'جولة استلام مسائية وسط البلد'] },
+      hoda: { name: 'مدام هدى', role: 'الفحص والبقع', leads: ['فحص أتيليهات السهرة والحرير', 'حملة موسمية للبطاطين (120 ج)'] }
+    };
+
+    const EGYPTIAN_LINES = {
+      mokhtar: [
+        'يا بركة، الشراكة الصح في عابدين ووسط البلد بتجيب شغل ثابت من غير تعب.',
+        'العميل البعيد ما يضيعش؛ حوّله لشريكك وخد عمولتك وأنت مرتاح.'
+      ],
+      karim: [
+        'أهلاً بيك يا فندم، الباقة الشهرية بتوفر وقت وبتخلي الحساب واضح من الأول.',
+        'في السيدة والحلمية بنظبط المواعيد على مزاجك والباقي علينا.'
+      ],
+      tarek: [
+        'استلام من الباب وتسليم في ميعاده، وضيف الشقة الفندقية يلاقي حاجته زي الفل.',
+        'قولي العنوان والوقت وأنا طالعلك على طول.'
+      ],
+      hoda: [
+        'أي بقعة وليها أصل؛ الحرير والسهرة بيتفحصوا قطعة قطعة قبل أي خطوة.',
+        'البطاطين والمفروشات بتاخد حقها في التنضيف عشان ترجع تفتح النفس.'
+      ]
+    };
+
+    const ZONES = [
+      { zone: 'المعادي والمنيل', segment: 'سكان + شقق مفروشة', ticket: 260, code: 'AFF-MAADI-27' },
+      { zone: 'الزمالك والدقي', segment: 'سفارات + بدل', ticket: 320, code: 'AFF-ZAM-27' },
+      { zone: 'العمرانية والهرم', segment: 'أسر + بطاطين', ticket: 210, code: 'AFF-HARAM-27' },
+      { zone: 'مدينة نصر ومصر الجديدة', segment: 'شركات + باقات', ticket: 290, code: 'AFF-NASR-27' },
+      { zone: 'التجمع والمعادي الجديدة', segment: 'Guest Care', ticket: 380, code: 'AFF-TAG-27' }
+    ];
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    function renderAvatars() {
+      document.querySelectorAll('.character-card[data-key]').forEach(card => {
+        const k = card.dataset.key;
+        const p = PERSONAS[k];
+        const box = card.querySelector('.character-img-wrapper');
+        if (!p || !box) return;
+        const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#132938"/><circle cx="60" cy="46" r="20" fill="#f0d675"/><text x="60" y="98" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-size="14" font-weight="800">${p.name}</text></svg>`);
+        box.innerHTML = `<img src="media/characters/${k}.jpg?v=${Date.now()}" alt="${p.name}" onerror="this.src='data:image/svg+xml;charset=utf-8,${svg}'" />`;
+      });
+    }
+
+    function renderLeads() {
+      const feed = document.getElementById('leadsFeed');
+      if (!feed) return;
+      feed.innerHTML = leads.slice(0, 8).map(x => {
+        const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`${x.name}: ${x.opp}`)}`;
+        return `<div class="lead-item"><div><strong>${esc(x.name)}</strong>: ${esc(x.opp)} (${esc(x.time)})</div><a href="${wa}" target="_blank" class="btn btn-gold" style="padding:6px 10px;font-size:0.78rem;">إرسال</a></div>`;
+      }).join('');
+    }
+
+    window.runPersonaLeadScan = function (key) {
+      const p = PERSONAS[key];
+      if (!p) return;
+      const opp = p.leads[Math.floor(Math.random() * p.leads.length)];
+      const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      const st = document.querySelector(`[data-hunter-status="${key}"]`);
+      if (st) st.textContent = `آخر رصد (${time}): ${opp}`;
+      leads.unshift({ name: p.name, opp, time });
+      renderLeads();
+    };
+
+    window.scanAllPersonasNow = function () {
+      Object.keys(PERSONAS).forEach(runPersonaLeadScan);
+    };
+
+    window.toggleAutoRadar = function () {
+      const btn = document.getElementById('toggleAutoRadarBtn');
+      autoEnabled = !autoEnabled;
+      clearInterval(autoTimer);
+      if (autoEnabled) {
+        const keys = Object.keys(PERSONAS);
+        let i = 0;
+        autoTimer = setInterval(() => runPersonaLeadScan(keys[i++ % keys.length]), 45000);
+        if (btn) btn.textContent = 'إيقاف التلقائي';
+      } else if (btn) {
+        btn.textContent = 'تشغيل التلقائي';
+      }
+    };
+
+    window.playPersonaAudio = function (key) {
+      const lines = EGYPTIAN_LINES[key];
+      const bubble = document.querySelector(`[data-bubble="${key}"]`);
+      if (!lines || !bubble) return;
+      const currentIdx = Number(bubble.dataset.idx || 0);
+      const line = lines[currentIdx % lines.length];
+      bubble.dataset.idx = String(currentIdx + 1);
+      bubble.textContent = line;
+      bubble.classList.add('show');
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = 520;
+          gain.gain.value = 0.04;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        }
+      } catch (e) {}
+    };
+
+    window.renderAffiliateRecommendations = function () {
+      const feed = document.getElementById('affiliateFeed');
+      if (!feed) return;
+      const zone = document.getElementById('affZoneSelect')?.value || 'all';
+      const rate = parseFloat(document.getElementById('affCommissionRate')?.value || '20');
+      const list = zone === 'all' ? ZONES : ZONES.filter(z => z.zone === zone);
+      feed.innerHTML = list.map(z => {
+        const comm = Math.round((z.ticket * rate) / 100);
+        const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`عمولة ${z.code} - ${z.zone} - تقدير ${comm} ج`)}`;
+        return `<div class="lead-item"><div><strong>${esc(z.zone)}</strong> • ${esc(z.code)} • ~${comm} ج (${rate}%)</div><a href="${wa}" target="_blank" class="btn btn-sky" style="padding:6px 10px;font-size:0.78rem;">تحويل</a></div>`;
+      }).join('');
+    };
+
+    window.quickPickService = function (name) {
+      const sel = document.getElementById('serviceSelect');
+      if (sel) sel.value = name;
+      updateBooking();
+      document.getElementById('bookingPanel')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.updateBooking = function () {
+      const area = document.getElementById('areaSelect')?.value || '';
+      const sel = document.getElementById('serviceSelect');
+      const unit = parseFloat(sel?.selectedOptions[0]?.dataset.price || '130');
+      const qty = Math.max(1, parseInt(document.getElementById('qtyInput')?.value || '1', 10));
+      const notes = (document.getElementById('notesInput')?.value || '').trim();
+      const total = (unit * qty) + (area.includes('Guest') ? GUEST_FEE : 0);
+      const est = document.getElementById('estimateValue');
+      if (est) est.textContent = `${total} جنيه`;
+      const code = document.getElementById('orderCodeValue')?.textContent || 'MK-27-101';
+      const msg = `طلب ${code}\nالمنطقة: ${area}\nالخدمة: ${sel?.value} × ${qty}\nالتقدير: ${total} ج${notes ? `\nملاحظات: ${notes}` : ''}`;
+      const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('waSmartBtn').href = url;
+      document.getElementById('stickyWaBtn').href = url;
+    };
+
+    window.resetBookingForm = function () {
+      document.getElementById('qtyInput').value = 1;
+      document.getElementById('notesInput').value = '';
+      updateBooking();
+    };
+
+    window.toggleOpsPanel = function () {
+      const panel = document.getElementById('githubUploadPanel');
+      if (!panel) return;
+      if (!teamUnlocked) {
+        const pin = window.prompt('أدخل رمز الدخول:');
+        if (pin !== TEAM_PIN) { if (pin !== null) alert('رمز غير صحيح'); return; }
+        teamUnlocked = true;
+        const saved = localStorage.getItem('mokhtar_gh_token') || '';
+        if (saved) document.getElementById('ghToken').value = saved;
+      }
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    };
+
+    window.clearSavedToken = function () {
+      localStorage.removeItem('mokhtar_gh_token');
+      document.getElementById('ghToken').value = '';
+      document.getElementById('ghUploadToast').textContent = 'تم مسح التوكن.';
+    };
+
+    window.uploadImageToGitHub = async function () {
+      const toast = document.getElementById('ghUploadToast');
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const token = document.getElementById('ghToken').value.trim();
+      const target = document.getElementById('ghTarget').value.trim();
+      const file = document.getElementById('ghFile').files?.[0];
+      if (!repo || !token || !target || !file) { toast.textContent = 'أكمل البيانات واختر صورة.'; return; }
+      localStorage.setItem('mokhtar_gh_token', token);
+      toast.textContent = 'جاري الرفع...';
+      try {
+        const base64 = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || '').split(',')[1] || '');
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+        const api = `https://api.github.com/repos/${repo}/contents/${target}`;
+        const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+        let sha;
+        const chk = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (chk.ok) sha = (await chk.json()).sha;
+        const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify({ message: `Upload ${target}`, content: base64, branch, ...(sha ? { sha } : {}) }) });
+        if (!put.ok) throw new Error(`HTTP ${put.status}`);
+        renderAvatars();
+        toast.textContent = 'تم الرفع بنجاح.';
+      } catch (e) {
+        toast.textContent = `خطأ: ${e.message}`;
+      }
+    };
+
+    document.getElementById('orderCodeValue').textContent = `MK-27-${Math.floor(100 + Math.random() * 900)}`;
+    renderAvatars();
+    scanAllPersonasNow();
+    renderAffiliateRecommendations();
+    updateBooking();
+    window.toggleAutoRadar();
+  </script>
+</body>
+</html>
