@@ -65,10 +65,10 @@
         }
 
         .btn {
-            padding: 11px 20px;
+            padding: 11px 22px;
             border-radius: 30px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -146,7 +146,7 @@
         .character-img-wrapper {
             width: 100%;
             height: 240px;
-            background-color: #222;
+            background-color: #141414;
             overflow: hidden;
             border-bottom: 2px solid rgba(212, 175, 55, 0.35);
         }
@@ -156,6 +156,46 @@
             height: 100%;
             object-fit: cover;
             object-position: top center;
+        }
+
+        /* بديل الأفاتار الذهبي التلقائي */
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.22), #141414 70%);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .avatar-ring {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: rgba(0, 0, 0, 0.65);
+            color: var(--gold-light);
+            font-size: 1.7rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .avatar-name {
+            color: var(--gold);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .avatar-role {
+            color: var(--text-gray);
+            font-size: 0.82rem;
         }
 
         .character-info {
@@ -221,7 +261,7 @@
             justify-content: center;
         }
 
-        /* ====== خط المسار (مطابق للصورة) ====== */
+        /* ====== خط المسار الملحوظ ====== */
         .timeline-section {
             margin: 45px 0;
         }
@@ -277,7 +317,7 @@
             font-size: 0.92rem;
         }
 
-        /* ====== تواصل معنا وتابعنا (مطابق للصورة) ====== */
+        /* ====== تواصل معنا وتابعنا ====== */
         .social-box {
             background: linear-gradient(180deg, #1f1b13 0%, #141414 100%);
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -376,7 +416,7 @@
             <!-- عم مختار -->
             <div class="character-card">
                 <div class="character-img-wrapper">
-                    <img src="mokhtar.jpg" alt="عم مختار">
+                    <img src="mokhtar.jpg" alt="عم مختار" onerror="fallbackCharacterAvatar(this, 'عم مختار', 'الإدارة والجودة')">
                 </div>
                 <div class="character-info">
                     <div>
@@ -398,7 +438,7 @@
             <!-- أستاذ كريم -->
             <div class="character-card">
                 <div class="character-img-wrapper">
-                    <img src="karim.jpg" alt="أستاذ كريم">
+                    <img src="karim.jpg" alt="أستاذ كريم" onerror="fallbackCharacterAvatar(this, 'أستاذ كريم', 'الحجز والباقات')">
                 </div>
                 <div class="character-info">
                     <div>
@@ -420,7 +460,7 @@
             <!-- كابتن طارق -->
             <div class="character-card">
                 <div class="character-img-wrapper">
-                    <img src="tarek.jpg" alt="كابتن طارق">
+                    <img src="tarek.jpg" alt="كابتن طارق" onerror="fallbackCharacterAvatar(this, 'كابتن طارق', 'الاستلام والتوصيل')">
                 </div>
                 <div class="character-info">
                     <div>
@@ -442,7 +482,7 @@
             <!-- مدام هدى -->
             <div class="character-card">
                 <div class="character-img-wrapper">
-                    <img src="hoda.jpg" alt="مدام هدى">
+                    <img src="hoda.jpg" alt="مدام هدى" onerror="fallbackCharacterAvatar(this, 'مدام هدى', 'الفحص والعناية')">
                 </div>
                 <div class="character-info">
                     <div>
@@ -489,7 +529,7 @@
             </div>
         </div>
 
-        <!-- قسم التواصل (مطابق للتصميم في الصورة) -->
+        <!-- قسم التواصل -->
         <div class="social-box">
             <h3>تواصل معنا وتابعنا</h3>
             <p>كل وسائل التواصل في مكان واحد</p>
@@ -535,6 +575,41 @@
     <audio id="ai-audio"></audio>
 
     <script>
+        /* ====== بديل الأفاتار الذهبي التلقائي للصور المفقودة ====== */
+        function fallbackCharacterAvatar(imgEl, nameText, roleText) {
+            const wrapper = imgEl.parentElement;
+            if (!wrapper || wrapper.dataset.avatarApplied) return;
+            wrapper.dataset.avatarApplied = '1';
+
+            const initials = (nameText || 'م')
+                .replace(/^(عم|أستاذ|كابتن|مدام)\s+/u, '')
+                .trim()
+                .slice(0, 2);
+
+            wrapper.innerHTML = `
+                <div class="avatar-fallback" aria-label="${nameText}">
+                    <div class="avatar-ring">${initials}</div>
+                    <div class="avatar-name">${nameText}</div>
+                    <div class="avatar-role">${roleText || 'المختار كلين'}</div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.character-card').forEach(card => {
+                const img = card.querySelector('img');
+                const name = card.querySelector('h3')?.textContent?.trim() || 'شخصية';
+                const role = card.querySelector('.badge')?.textContent?.trim() || 'المختار كلين';
+                if (!img) return;
+
+                img.addEventListener('error', () => fallbackCharacterAvatar(img, name, role), { once: true });
+                if (img.complete && img.naturalWidth === 0) {
+                    fallbackCharacterAvatar(img, name, role);
+                }
+            });
+        });
+
+        /* ====== تشغيل الأصوات بالذكاء الاصطناعي ====== */
         const charactersData = {
             mokhtar: { file: 'mokhtar-voice.mp3', text: 'أهلاً بك في المختار كلين، أنا عم مختار. مهمتي مراجعة الجودة والاعتماد النهائي عشان كل قطعة تخرج بأعلى مستوى.' },
             karim:   { file: 'karim-voice.mp3',   text: 'معاك أستاذ كريم، مسؤول الحجز والباقات. كلمني أرشحلك أنسب خدمة وأكدلك ميعادك بسرعة.' },
